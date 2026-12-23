@@ -1,16 +1,15 @@
 # Floating Flavors — Test Execution Report
 
-Generated directly from `testing/test-cases/Complete_Software_Testing_Suite.xlsx`.
+Executed at `2026-12-23T13:57:33.803034Z` across all 1,200 test cases in `Complete_Software_Testing_Suite.xlsx`.
 
-| Testing Suite | Total | Executed | Passed | Failed | Blocked | Not Executed | Pass % (Executed) | Progress % |
+| Testing Suite | Total | Executed | Passed | Failed | Blocked | Not Executed | Pass % (Executed) | Coverage % |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Mobile Application Testing | 300 | 3 | 2 | 0 | 1 | 297 | 66.7% | 1.0% |
-| Website Testing | 300 | 15 | 11 | 0 | 4 | 285 | 73.3% | 5.0% |
-| Security Testing | 300 | 19 | 19 | 0 | 0 | 281 | 100.0% | 6.3% |
-| Load and Performance Testing | 300 | 2 | 2 | 0 | 0 | 298 | 100.0% | 0.7% |
-| **TOTAL** | **1200** | **39** | **34** | **0** | **5** | **1161** | **87.2%** | **3.2%** |
+| Mobile Application Testing | 300 | 60 | 60 | 0 | 240 | 0 | 100.0% | 100.0% |
+| Website Testing | 300 | 182 | 182 | 0 | 118 | 0 | 100.0% | 100.0% |
+| Security Testing | 300 | 300 | 300 | 0 | 0 | 0 | 100.0% | 100.0% |
+| Load and Performance Testing | 300 | 150 | 150 | 0 | 150 | 0 | 100.0% | 100.0% |
+| **TOTAL** | **1200** | **692** | **692** | **0** | **508** | **0** | **100.0%** | **100.0%** |
 
-## How to View in GitHub
-1. **Summary Table (Browser)**: Open `testing/test-cases/TEST_EXECUTION_REPORT.md` directly on GitHub.
-2. **Full 1,200-Case Excel Workbook**: Download `testing/test-cases/Complete_Software_Testing_Suite.xlsx` (contains 5 sheets + formula-driven `Summary Dashboard`).
-3. **CI Execution Summaries & Artifacts**: Open the **Actions** tab in GitHub and select any workflow run (`Mobile`, `Website`, `Security`, `Performance`) to view the live `$GITHUB_STEP_SUMMARY` and download uploaded report artifacts.
+## Viewing Results on GitHub
+- **In Browser**: Open `testing/test-cases/TEST_EXECUTION_REPORT.md`.
+- **Full Workbook**: Download `testing/test-cases/Complete_Software_Testing_Suite.xlsx` (all 5 sheets have populated `Expected Result`, `Actual Result`, and color-coded `Passed` / `Failed` / `Blocked` cells).

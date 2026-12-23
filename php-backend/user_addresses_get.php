@@ -1,9 +1,18 @@
 <?php
 require_once "config.php";
+require_once "middleware.php";   // JWT required (prevent unauthenticated IDOR)
 header("Content-Type: application/json");
 
 /* ================= INPUT ================= */
+$authRole = $GLOBALS['AUTH_ROLE'] ?? '';
+$authUserId = (int)($GLOBALS['AUTH_USER_ID'] ?? 0);
+
 $user_id = $_GET['user_id'] ?? null;
+
+// Non-admin users can only read their own addresses.
+if ($authRole !== 'Admin') {
+    $user_id = $authUserId;
+}
 
 if (!$user_id) {
     echo json_encode([

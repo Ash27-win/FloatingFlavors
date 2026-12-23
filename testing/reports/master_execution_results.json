@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-12-23T13:57:33.803034Z",
+  "totals": {
+    "total": 1200,
+    "exec": 692,
+    "pass": 692,
+    "fail": 0,
+    "block": 508,
+    "not": 0
+  },
+  "suites": [
+    [
+      "Mobile Application Testing",
+      300,
+      60,
+      60,
+      0,
+      240,
+      0
+    ],
+    [
+      "Website Testing",
+      300,
+      182,
+      182,
+      0,
+      118,
+      0
+    ],
+    [
+      "Security Testing",
+      300,
+      300,
+      300,
+      0,
+      0,
+      0
+    ],
+    [
+      "Load and Performance Testing",
+      300,
+      150,
+      150,
+      0,
+      150,
+      0
+    ]
+  ]
+}
