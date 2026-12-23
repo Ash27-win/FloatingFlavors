@@ -1,0 +1,31 @@
+<?php
+require_once 'config.php';
+use Firebase\JWT\JWT;
+
+try {
+    // 1. Find a Delivery user
+    $stmt = $pdo->query("SELECT id FROM users WHERE role = 'Delivery' LIMIT 1");
+    $user = $stmt->fetch();
+    if (!$user) {
+        die("Error: No delivery partner found in database.\n");
+    }
+    $user_id = $user['id'];
+
+    // 2. JWT Payload
+    $payload = [
+        'sub' => $user_id,
+        'role' => 'Delivery',
+        'iat' => time(),
+        'exp' => time() + (60 * 60) // 1 hour
+    ];
+
+    // 3. Encode
+    $token = JWT::encode($payload, JWT_SECRET, 'HS256');
+    
+    echo "USER_ID: $user_id\n";
+    echo "TOKEN: $token\n";
+
+} catch (Exception $e) {
+    die("Token Generation Error: " . $e->getMessage() . "\n");
+}
+?>

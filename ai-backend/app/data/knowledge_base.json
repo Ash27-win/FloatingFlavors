@@ -1,0 +1,110 @@
+[
+  {
+    "id": "order_status",
+    "content": "Floating Flavors orders move through PLACED, CONFIRMED, PREPARING, OUT_FOR_DELIVERY, and DELIVERED states."
+  },
+  {
+    "id": "delivery_tracking",
+    "content": "Delivery tracking shows the live position of the delivery partner. Low speed often indicates traffic delay."
+  },
+  {
+    "id": "event_booking",
+    "content": "Event bookings require confirmation, menu selection, and preparation time before the event date."
+  },
+  {
+    "id": "corporate_booking",
+    "content": "Corporate bookings follow SLA rules and are prioritized based on contract agreements."
+  },
+  {
+    "id": "what_is_floating_flavors",
+    "content": "Floating Flavors is a premium catering and delivery service specializing in events, corporate orders, and home deliveries. We offer fresh, customized food for birthdays, weddings, corporate events, and daily meals. Our mission is to make every occasion memorable with quality ingredients and timely service."
+  },
+  {
+    "id": "how_to_place_order",
+    "content": "To place an order, visit our app, select items, and confirm payment. Orders are processed within 30 minutes."
+  },
+  {
+    "id": "delivery_hours",
+    "content": "We deliver from 9 AM to 10 PM daily. Peak hours may have slight delays."
+  },
+  {
+    "id": "cancel_order",
+    "content": "Orders can be canceled within 10 minutes of placement via the app. Contact support for assistance."
+  },
+  {
+    "id": "menu_options",
+    "content": "Our menu includes appetizers like spring rolls and samosas, main courses such as biryani, pasta, and grilled chicken, desserts like cakes and ice cream, and beverages including juices and mocktails. Custom options available for events—share your preferences!"
+  },
+  {
+    "id": "contact_support",
+    "content": "For help, email support@floatingflavors.com or call 1800-123-4567."
+  },
+  {
+    "id": "about_us",
+    "content": "We are a trusted catering service with years of experience in making events memorable."
+  },
+  {
+    "id": "how_it_works",
+    "content": "How it works: 1. Place your order via app or chat. 2. We prepare fresh food with quality ingredients. 3. Track your order in real-time. 4. Enjoy hot delivery at your doorstep. For events, we handle setup and service."
+  },
+  {
+    "id": "pricing",
+    "content": "Pricing depends on menu selection and quantity. Contact us for a quote."
+  },
+  {
+    "id": "payment_methods",
+    "content": "We accept online payments via app, card, UPI, and cash on delivery."
+  },
+  {
+    "id": "refund_policy",
+    "content": "Refunds are processed within 48 hours for canceled orders."
+  },
+  {
+    "id": "how_to_book_event",
+    "content": "To book an event: 1. Contact us with event details (date, guests, theme). 2. Select menu and customize. 3. Confirm booking with deposit. 4. We handle catering, setup, and service on the day."
+  },
+  {
+    "id": "how_to_book_corporate",
+    "content": "For corporate contracts: 1. Reach out for a meeting. 2. Discuss needs (meals, frequency, SLA). 3. Sign agreement. 4. We provide prioritized service, invoicing, and quality assurance."
+  },
+  {
+    "id": "how_to_order_individual",
+    "content": "For individual orders: 1. Open our app. 2. Browse menu, add items to cart. 3. Enter delivery details. 4. Pay securely. 5. Track and enjoy your meal."
+  },
+  {
+    "id": "delivery_areas",
+    "content": "We deliver within city limits. Check our app for your pincode. Rural areas may have additional charges."
+  },
+  {
+    "id": "minimum_order",
+    "content": "Minimum order value is ₹200 for delivery. No minimum for events or corporate."
+  },
+  {
+    "id": "timings",
+    "content": "Service from 9 AM to 10 PM. Events can be booked anytime with advance notice."
+  },
+  {
+    "id": "feedback",
+    "content": "We value your feedback! Share via app or email. Helps us improve."
+  },
+  {
+    "id": "vegan_options",
+    "content": "Yes, we offer vegan options like vegetable biryani, salads, and plant-based desserts. Specify preferences during ordering."
+  },
+  {
+    "id": "specialties",
+    "content": "Our specialties include authentic biryani, customized event menus, and fresh daily meals for corporates."
+  },
+  {
+    "id": "hygiene_safety",
+    "content": "We follow strict hygiene protocols, use fresh ingredients, and ensure safe packaging for all deliveries."
+  },
+  {
+    "id": "customization",
+    "content": "Menus can be customized for dietary needs, allergies, or themes. Contact us for details."
+  },
+  {
+    "id": "bulk_orders",
+    "content": "For bulk orders (events/corporate), we offer discounts and flexible scheduling."
+  }
+]

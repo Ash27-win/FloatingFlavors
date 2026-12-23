@@ -1,0 +1,75 @@
+{
+    "users": [
+        {
+            "id": "1",
+            "name": "Ashwin G",
+            "email": "ashwing624@gmail.com",
+            "role": "User"
+        },
+        {
+            "id": "2",
+            "name": "Admin",
+            "email": "admin@gmail.com",
+            "role": "Admin"
+        },
+        {
+            "id": "3",
+            "name": "Karthick",
+            "email": "karthick@gmail.com",
+            "role": "User"
+        },
+        {
+            "id": "4",
+            "name": "Leo",
+            "email": "delivery@gmail.com",
+            "role": "Delivery"
+        },
+        {
+            "id": "5",
+            "name": "kerena",
+            "email": "kerena@gmail.com",
+            "role": "User"
+        }
+    ],
+    "admins": [
+        {
+            "id": "1",
+            "full_name": "Ashwin G Chithappa",
+            "email": "252534054.sclas@saveetha.com",
+            "phone": "9841114902",
+            "business_name": "",
+            "address": "",
+            "avatar_url": "uploads\/admin_avatars\/89573654_1000245562.jpg",
+            "role": "admin",
+            "password_hash": "$2y$10$KpQz8E9Y7a5SugIMcV8kce5FVq7M5gVw2mq8Df27CR8q4N3vbtm3m",
+            "created_at": "2025-12-09 13:47:47",
+            "updated_at": "2025-12-11 08:48:25"
+        },
+        {
+            "id": "2",
+            "full_name": "Priya Manager",
+            "email": "manager@cloudkitchen.com",
+            "phone": "+91 99887",
+            "business_name": "Floating Flavors Sector 9",
+            "address": "Sector 9, Noida, UP",
+            "avatar_url": null,
+            "role": "manager",
+            "password_hash": "$2y$10$KpQz8E9Y7a5SugIMcV8kce5FVq7M5gVw2mq8Df27CR8q4N3vbtm3m",
+            "created_at": "2025-12-09 13:47:47",
+            "updated_at": "2025-12-09 13:47:47"
+        },
+        {
+            "id": "3",
+            "full_name": "Test User",
+            "email": "user@cloudkitchen.com",
+            "phone": "+91 90000",
+            "business_name": "Test Kitchen",
+            "address": "City, ZIP",
+            "avatar_url": null,
+            "role": "user",
+            "password_hash": "$2y$10$KpQz8E9Y7a5SugIMcV8kce5FVq7M5gVw2mq8Df27CR8q4N3vbtm3m",
+            "created_at": "2025-12-09 13:47:47",
+            "updated_at": "2025-12-09 13:47:47"
+        }
+    ]
+}

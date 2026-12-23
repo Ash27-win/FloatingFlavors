@@ -1,15 +1,38 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+# Logs & Temp
+*.log
+build_output.txt
+temp_files.txt
+test_detail.php
+test_results.json
+
+# OS & IDEs
 .DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+
+# Android
+.gradle/
+.kotlin/
+**/build/
+**/build2/
+**/local.properties
+
+# Node / Web App
+**/node_modules/
+**/dist/
+.env
+.env.*
+
+# Python / AI Backend
+**/venv/
+**/.venv/
+**/__pycache__/
+*.pyc
+**/chroma_db/
+
+# PHP / Composer / Secrets
+**/vendor/
+*firebase-adminsdk*.json
+*service-account*.json

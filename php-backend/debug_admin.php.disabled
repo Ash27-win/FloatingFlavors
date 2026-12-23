@@ -1,0 +1,6 @@
+<?php
+require 'config.php';
+$res = [];
+$res['users'] = $pdo->query("SELECT id, name, email, role FROM users")->fetchAll(PDO::FETCH_ASSOC);
+$res['admins'] = $pdo->query("SELECT * FROM admins")->fetchAll(PDO::FETCH_ASSOC);
+file_put_contents('debug_admin.json', json_encode($res, JSON_PRETTY_PRINT));

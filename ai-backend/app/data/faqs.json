@@ -1,0 +1,179 @@
+{
+  "project": "Floating Flavors",
+  "type": "faq_knowledge_base",
+  "scope": "project_only",
+  "rules": {
+    "answer_only_project_related": true,
+    "reject_other_topics": true
+  },
+  "faqs": [
+    {
+      "id": "FF_AUTH_001",
+      "category": "Authentication",
+      "question": "How do I create an account in Floating Flavors?",
+      "answer": "You can register using your mobile number or email from the Register screen and verify your account using OTP."
+    },
+    {
+      "id": "FF_AUTH_002",
+      "category": "Authentication",
+      "question": "I forgot my password. What should I do?",
+      "answer": "Use the Forgot Password option, verify your OTP, and set a new password."
+    },
+    {
+      "id": "FF_AUTH_003",
+      "category": "Authentication",
+      "question": "Can I use the same account on multiple devices?",
+      "answer": "Yes, but only one active session is allowed at a time for security reasons."
+    },
+    {
+      "id": "FF_MENU_001",
+      "category": "Menu",
+      "question": "How can I view the menu?",
+      "answer": "Go to the Menu tab to browse dishes, categories, prices, and availability."
+    },
+    {
+      "id": "FF_MENU_002",
+      "category": "Menu",
+      "question": "Can I customize my food order?",
+      "answer": "Yes, you can customize items based on available options and menu rules."
+    },
+    {
+      "id": "FF_MENU_003",
+      "category": "Menu",
+      "question": "Do menu prices change?",
+      "answer": "Prices may vary based on quantity, event booking, or bulk orders."
+    },
+    {
+      "id": "FF_ORDER_001",
+      "category": "Orders",
+      "question": "How do I place an order?",
+      "answer": "Select menu items, confirm quantity, proceed to payment, and place your order."
+    },
+    {
+      "id": "FF_ORDER_002",
+      "category": "Orders",
+      "question": "How can I track my order?",
+      "answer": "Open the Orders or Tracking screen to view real-time order status and delivery updates."
+    },
+    {
+      "id": "FF_ORDER_003",
+      "category": "Orders",
+      "question": "What are the available order statuses?",
+      "answer": "Pending, Accepted, Preparing, Out for Delivery, Delivered, or Rejected."
+    },
+    {
+      "id": "FF_TRACK_001",
+      "category": "Live Tracking",
+      "question": "Can I see live delivery location?",
+      "answer": "Yes, real-time GPS tracking is available on the order tracking map."
+    },
+    {
+      "id": "FF_TRACK_002",
+      "category": "Live Tracking",
+      "question": "Why is the map not loading?",
+      "answer": "Please check your internet connection and ensure location permission is enabled."
+    },
+    {
+      "id": "FF_PAY_001",
+      "category": "Payment",
+      "question": "What payment methods are supported?",
+      "answer": "Floating Flavors supports UPI intent payments such as Google Pay, PhonePe, and Paytm."
+    },
+    {
+      "id": "FF_PAY_002",
+      "category": "Payment",
+      "question": "Why does my UPI app show transaction not secure?",
+      "answer": "This is a demo UPI intent flow and does not perform real bank transactions."
+    },
+    {
+      "id": "FF_PAY_003",
+      "category": "Payment",
+      "question": "Is my payment data stored?",
+      "answer": "No, payment details are not stored for security reasons."
+    },
+    {
+      "id": "FF_BOOK_001",
+      "category": "Booking",
+      "question": "How do I book food for an event?",
+      "answer": "Go to Booking, select Event or Corporate, fill in details, choose menu, and submit the request."
+    },
+    {
+      "id": "FF_BOOK_002",
+      "category": "Booking",
+      "question": "Can I customize event menus?",
+      "answer": "Yes, you can select default menus or request custom menu selections."
+    },
+    {
+      "id": "FF_BOOK_003",
+      "category": "Booking",
+      "question": "Is bulk pricing available?",
+      "answer": "Bulk pricing is applied based on quantity and booking type."
+    },
+    {
+      "id": "FF_AI_001",
+      "category": "AI Assistant",
+      "question": "What can the Floating Flavors chatbot do?",
+      "answer": "The chatbot answers only Floating Flavors related questions such as menu, orders, booking, tracking, and payments."
+    },
+    {
+      "id": "FF_AI_002",
+      "category": "AI Assistant",
+      "question": "Can the chatbot recommend dishes?",
+      "answer": "Yes, you can enter an ingredient or dish name to get related menu suggestions."
+    },
+    {
+      "id": "FF_AI_003",
+      "category": "AI Assistant",
+      "question": "Does the chatbot use internet data?",
+      "answer": "No, the chatbot uses internal Floating Flavors data through a RAG-based system."
+    },
+    {
+      "id": "FF_ADMIN_001",
+      "category": "Admin",
+      "question": "What can admins manage?",
+      "answer": "Admins can manage orders, menu items, delivery partners, and booking requests."
+    },
+    {
+      "id": "FF_ADMIN_002",
+      "category": "Admin",
+      "question": "Can admins track deliveries live?",
+      "answer": "Yes, admins can view real-time delivery partner GPS updates."
+    },
+    {
+      "id": "FF_ADMIN_003",
+      "category": "Admin",
+      "question": "Can admins reject orders?",
+      "answer": "Yes, admins can reject orders with a reason."
+    },
+    {
+      "id": "FF_DEL_001",
+      "category": "Delivery",
+      "question": "How does a delivery partner receive orders?",
+      "answer": "Orders are assigned by admin and shown in the delivery dashboard."
+    },
+    {
+      "id": "FF_DEL_002",
+      "category": "Delivery",
+      "question": "How is delivery location updated?",
+      "answer": "Delivery partner GPS location is sent in real time to the backend."
+    },
+    {
+      "id": "FF_TECH_001",
+      "category": "Technical",
+      "question": "What platform is Floating Flavors built on?",
+      "answer": "Floating Flavors is an Android app built using Jetpack Compose with backend APIs and MySQL."
+    },
+    {
+      "id": "FF_TECH_002",
+      "category": "Technical",
+      "question": "Is internet required to use the app?",
+      "answer": "Yes, an active internet connection is required."
+    },
+    {
+      "id": "FF_TECH_003",
+      "category": "Technical",
+      "question": "Is user data secure?",
+      "answer": "Yes, all data is securely handled through backend APIs and authentication."
+    }
+  ]
+}

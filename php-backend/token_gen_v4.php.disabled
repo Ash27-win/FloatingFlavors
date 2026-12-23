@@ -1,0 +1,14 @@
+<?php
+require_once 'config.php';
+use Firebase\JWT\JWT;
+
+$payload = [
+    'sub' => 4,
+    'role' => 'Delivery',
+    'iat' => time(),
+    'exp' => time() + 3600
+];
+
+$token = JWT::encode($payload, JWT_SECRET, 'HS256');
+echo "TOKEN: $token\n";
+?>
