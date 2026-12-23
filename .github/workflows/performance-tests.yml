@@ -1,0 +1,52 @@
+name: Load and Performance Testing
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'Load profile (smoke, baseline, ramp)'
+        required: true
+        default: 'smoke'
+        type: choice
+        options:
+          - smoke
+          - baseline
+          - ramp
+      php_api_base_url:
+        description: 'Staging PHP API base URL'
+        required: false
+        default: ''
+
+jobs:
+  controlled-load-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r testing/requirements.txt
+
+      - name: Execute controlled performance runner
+        env:
+          PHP_API_BASE_URL: ${{ inputs.php_api_base_url || secrets.STAGING_PHP_API_BASE_URL || 'http://127.0.0.1/floating_flavors_api' }}
+        run: |
+          cd testing
+          python performance/scripts/python_load_runner.py --profile ${{ inputs.profile }}
+
+      - name: Upload Performance Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-reports
+          path: testing/performance/reports/
+
+      - name: Publish Performance Summary
+        if: always()
+        run: |
+          echo "### Performance Test Summary (${{ inputs.profile }})" >> $GITHUB_STEP_SUMMARY
+          cat testing/performance/reports/performance_summary.json >> $GITHUB_STEP_SUMMARY || true

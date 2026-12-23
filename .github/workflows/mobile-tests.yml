@@ -1,0 +1,60 @@
+name: Mobile Application Automated Testing
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - 'android-frontend/**'
+      - 'testing/mobile/**'
+  pull_request:
+    paths:
+      - 'android-frontend/**'
+      - 'testing/mobile/**'
+  workflow_dispatch:
+
+jobs:
+  android-unit-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python test dependencies
+        run: pip install -r testing/requirements.txt
+
+      - name: Run isolated mobile structural & manifest tests
+        run: |
+          cd testing
+          pytest mobile/tests -m smoke --junitxml=mobile/reports/junit.xml
+
+      - name: Run Android Gradle unit tests
+        run: |
+          cd android-frontend
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest --no-daemon
+
+      - name: Upload Mobile Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-test-reports
+          path: |
+            testing/mobile/reports/
+            android-frontend/app/build/test-results/
+
+      - name: Publish Summary
+        if: always()
+        run: |
+          echo "### Mobile Testing Summary" >> $GITHUB_STEP_SUMMARY
+          echo "- Executed `testing/mobile/tests` (smoke) and `gradlew testDebugUnitTest`." >> $GITHUB_STEP_SUMMARY
+          echo "- Note: Live Appium UI tests (`@pytest.mark.mobile`) require an attached emulator/Appium server and are skipped in headless CI." >> $GITHUB_STEP_SUMMARY

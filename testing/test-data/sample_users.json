@@ -1,0 +1,22 @@
+{
+  "roles": ["User", "Admin", "Delivery"],
+  "routes": {
+    "public": ["/", "/onboarding", "/login", "/register", "/forgot-password", "/verify-otp", "/reset-password"],
+    "user": ["/user/home", "/user/menu", "/user/booking", "/user/orders", "/user/settings", "/user/membership", "/user/addresses", "/user/chatbot", "/user/notifications"],
+    "admin": ["/admin/dashboard", "/admin/menu", "/admin/menu/add", "/admin/orders", "/admin/users", "/admin/notifications", "/admin/profile"],
+    "delivery": ["/delivery/orders", "/delivery/profile", "/delivery/vehicle", "/delivery/documents", "/delivery/support", "/delivery/chatbot", "/delivery/notifications"]
+  },
+  "sample_booking": {
+    "booking_type": "EVENT",
+    "event_type": "Corporate Gala",
+    "event_name": "QA Verification Event",
+    "people_count": 50,
+    "event_date": "2026-12-30",
+    "event_time": "19:00"
+  },
+  "sample_chatbot_queries": [
+    "hi",
+    "What chicken dishes do you have?",
+    "Where is my order?"
+  ]
+}

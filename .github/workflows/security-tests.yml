@@ -1,0 +1,60 @@
+name: Security and Vulnerability Testing
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - 'php-backend/**'
+      - 'ai-backend/**'
+      - 'web-app/**'
+      - 'testing/security/**'
+  pull_request:
+    paths:
+      - 'php-backend/**'
+      - 'ai-backend/**'
+      - 'web-app/**'
+      - 'testing/security/**'
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: 'Optional staging web URL for OWASP ZAP baseline scan'
+        required: false
+        default: ''
+
+jobs:
+  static-security-and-sca:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python security tools
+        run: pip install -r testing/requirements.txt
+
+      - name: Run Bandit & secret scan
+        run: |
+          cd testing
+          python security/scanners/run_static_security.py
+
+      - name: Run npm audit on web-app
+        continue-on-error: true
+        run: |
+          cd web-app
+          npm audit --json > ../testing/security/reports/npm_audit.json || true
+
+      - name: Upload Security Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-reports
+          path: testing/security/reports/
+
+      - name: Publish Security Summary
+        if: always()
+        run: |
+          echo "### Security & SAST Summary" >> $GITHUB_STEP_SUMMARY
+          cat testing/security/reports/static_security_summary.json >> $GITHUB_STEP_SUMMARY || true

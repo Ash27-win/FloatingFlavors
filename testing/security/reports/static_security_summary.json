@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-12-23T13:25:45.328985Z",
+  "bandit": {
+    "status": "executed",
+    "exit_code": 1,
+    "high": 0,
+    "medium": 2,
+    "low": 10,
+    "report": "testing\\security\\reports\\bandit_report.json"
+  },
+  "secret_scan_findings_count": 0,
+  "secret_scan_findings": []
+}

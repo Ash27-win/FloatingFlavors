@@ -1,0 +1,63 @@
+{
+  "generated_at": "2026-12-23T13:25:46.664406Z",
+  "status": "executed",
+  "base_url": "http://127.0.0.1/floating_flavors_api",
+  "total_checks": 9,
+  "passed": 9,
+  "failed": 0,
+  "results": [
+    {
+      "endpoint": "get_orders.php",
+      "unauth_status": 401,
+      "invalid_jwt_status": 401,
+      "protected_ok": true
+    },
+    {
+      "endpoint": "get_orders_server.php?limit=5&offset=0",
+      "unauth_status": 401,
+      "invalid_jwt_status": 401,
+      "protected_ok": true
+    },
+    {
+      "endpoint": "get_orders_counts.php",
+      "unauth_status": 401,
+      "invalid_jwt_status": 401,
+      "protected_ok": true
+    },
+    {
+      "endpoint": "get_admin_analytics.php?period=week",
+      "unauth_status": 401,
+      "invalid_jwt_status": 401,
+      "protected_ok": true
+    },
+    {
+      "endpoint": "delivery_dashboard.php?delivery_partner_id=4",
+      "unauth_status": 401,
+      "invalid_jwt_status": 401,
+      "protected_ok": true
+    },
+    {
+      "endpoint": "get_delivery_profile.php",
+      "unauth_status": 401,
+      "invalid_jwt_status": 401,
+      "protected_ok": true
+    },
+    {
+      "endpoint": "user_profile_get.php?user_id=1",
+      "unauth_status": 401,
+      "invalid_jwt_status": 401,
+      "protected_ok": true
+    },
+    {
+      "endpoint": "user_settings_get.php?user_id=1",
+      "unauth_status": 401,
+      "invalid_jwt_status": 401,
+      "protected_ok": true
+    },
+    {
+      "endpoint": "POST update_order_status.php (no auth)",
+      "unauth_status": 401,
+      "protected_ok": true
+    }
+  ]
+}

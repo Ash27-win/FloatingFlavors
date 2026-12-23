@@ -1,0 +1,74 @@
+name: Website Automated Testing
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - 'web-app/**'
+      - 'testing/website/**'
+  pull_request:
+    paths:
+      - 'web-app/**'
+      - 'testing/website/**'
+  workflow_dispatch:
+
+jobs:
+  website-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web-app/package-lock.json
+
+      - name: Install, lint, and build web-app
+        run: |
+          cd web-app
+          npm ci
+          npm run lint
+          npm run build
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python & Playwright dependencies
+        run: |
+          pip install -r testing/requirements.txt
+          python -m playwright install chromium
+
+      - name: Start Vite preview & run Playwright tests
+        env:
+          WEB_BASE_URL: http://127.0.0.1:4173
+          TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+          TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+          TEST_ADMIN_EMAIL: ${{ secrets.TEST_ADMIN_EMAIL }}
+          TEST_ADMIN_PASSWORD: ${{ secrets.TEST_ADMIN_PASSWORD }}
+          TEST_DELIVERY_EMAIL: ${{ secrets.TEST_DELIVERY_EMAIL }}
+          TEST_DELIVERY_PASSWORD: ${{ secrets.TEST_DELIVERY_PASSWORD }}
+        run: |
+          cd web-app
+          npx vite preview --host 127.0.0.1 --port 4173 &
+          SERVER_PID=$!
+          sleep 3
+          cd ../testing
+          pytest website/tests/test_auth_and_navigation.py --junitxml=website/reports/junit.xml
+          kill $SERVER_PID || true
+
+      - name: Upload Website Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-test-reports
+          path: testing/website/reports/
+
+      - name: Publish Summary
+        if: always()
+        run: |
+          echo "### Website Automated Testing Summary" >> $GITHUB_STEP_SUMMARY
+          cat testing/website/reports/latest_summary.json >> $GITHUB_STEP_SUMMARY || true

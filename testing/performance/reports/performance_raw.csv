@@ -1,0 +1,13 @@
+endpoint,status,ok,ms
+GET get_menu_for_booking.php,200,True,50.3379000001587
+GET get_menu.php,200,True,72.63320000492968
+GET get_menu.php,200,True,56.17690000508446
+GET get_menu_for_booking.php,200,True,39.05620001023635
+GET get_menu_for_booking.php,200,True,21.457800001371652
+GET get_menu.php,200,True,49.811499993666075
+GET get_menu_for_booking.php,200,True,34.49520000140183
+GET get_menu.php,200,True,77.79789999767672
+GET get_menu_for_booking.php,200,True,38.16199999710079
+GET get_menu.php,200,True,70.42150000052061
+GET get_menu.php,200,True,64.69990000186954
+GET get_menu_for_booking.php,200,True,54.86249999376014

@@ -1,0 +1,9 @@
+{
+  "notes": "Simulated virtual users only. Never run extreme loads against production.",
+  "profiles": {
+    "smoke": { "virtual_users": 2, "requests_per_vu": 3, "target_p95_ms": 800 },
+    "baseline": { "virtual_users": 5, "requests_per_vu": 10, "target_p95_ms": 1000 },
+    "ramp": { "virtual_users": 15, "requests_per_vu": 15, "target_p95_ms": 1500 },
+    "spike": { "virtual_users": 25, "requests_per_vu": 10, "target_p95_ms": 2000 }
+  }
+}
