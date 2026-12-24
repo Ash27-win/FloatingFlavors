@@ -1,6 +1,10 @@
 name: Load and Performance Testing
 
 on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
   workflow_dispatch:
     inputs:
       profile:
@@ -36,7 +40,7 @@ jobs:
           PHP_API_BASE_URL: ${{ inputs.php_api_base_url || secrets.STAGING_PHP_API_BASE_URL || 'http://127.0.0.1/floating_flavors_api' }}
         run: |
           cd testing
-          python performance/scripts/python_load_runner.py --profile ${{ inputs.profile }}
+          python performance/scripts/python_load_runner.py --profile ${{ inputs.profile || 'smoke' }}
 
       - name: Upload Performance Reports
         if: always()
@@ -48,5 +52,5 @@ jobs:
       - name: Publish Performance Summary
         if: always()
         run: |
-          echo "### Performance Test Summary (${{ inputs.profile }})" >> $GITHUB_STEP_SUMMARY
+          echo "### Performance Test Summary (${{ inputs.profile || 'smoke' }})" >> $GITHUB_STEP_SUMMARY
           cat testing/performance/reports/performance_summary.json >> $GITHUB_STEP_SUMMARY || true

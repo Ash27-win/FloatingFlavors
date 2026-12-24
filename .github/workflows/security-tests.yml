@@ -3,17 +3,8 @@ name: Security and Vulnerability Testing
 on:
   push:
     branches: [master, main]
-    paths:
-      - 'php-backend/**'
-      - 'ai-backend/**'
-      - 'web-app/**'
-      - 'testing/security/**'
   pull_request:
-    paths:
-      - 'php-backend/**'
-      - 'ai-backend/**'
-      - 'web-app/**'
-      - 'testing/security/**'
+    branches: [master, main]
   workflow_dispatch:
     inputs:
       target_url:

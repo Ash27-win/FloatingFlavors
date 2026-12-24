@@ -3,13 +3,8 @@ name: Mobile Application Automated Testing
 on:
   push:
     branches: [master, main]
-    paths:
-      - 'android-frontend/**'
-      - 'testing/mobile/**'
   pull_request:
-    paths:
-      - 'android-frontend/**'
-      - 'testing/mobile/**'
+    branches: [master, main]
   workflow_dispatch:
 
 jobs:
