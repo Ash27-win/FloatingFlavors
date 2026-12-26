@@ -16,6 +16,7 @@ try {
     $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     foreach ($items as &$item) {
+        $item['is_available'] = (string) ((int) ($item['is_available'] ?? 0));
         $item['image_full'] = menuBuildImageFullUrl($item['image_url'] ?? '', $baseUrl);
         $item['rating'] = $item['rating'] !== null ? (float) $item['rating'] : null;
         $item['review_count'] = (int) ($item['review_count'] ?? 0);
