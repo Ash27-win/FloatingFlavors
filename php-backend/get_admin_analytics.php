@@ -75,19 +75,19 @@ try {
         $graphSql = "SELECT DATE_FORMAT(created_at, '%H:00') as label, SUM(amount) as value 
                      FROM orders 
                      WHERE status IN ('DELIVERED', 'COMPLETED') AND created_at >= ? 
-                     GROUP BY HOUR(created_at) ORDER BY created_at ASC";
+                     GROUP BY DATE_FORMAT(created_at, '%H:00') ORDER BY label ASC";
     } elseif ($groupBy === 'MONTH') {
          // Monthly (Jan, Feb)
         $graphSql = "SELECT DATE_FORMAT(created_at, '%Y-%m') as label, SUM(amount) as value 
                      FROM orders 
                      WHERE status IN ('DELIVERED', 'COMPLETED') AND created_at >= ? 
-                     GROUP BY MONTH(created_at) ORDER BY created_at ASC";
+                     GROUP BY DATE_FORMAT(created_at, '%Y-%m') ORDER BY label ASC";
     } else {
         // Daily (Mon, Tue)
         $graphSql = "SELECT DATE(created_at) as label, SUM(amount) as value 
                      FROM orders 
                      WHERE status IN ('DELIVERED', 'COMPLETED') AND created_at >= ? 
-                     GROUP BY DATE(created_at) ORDER BY created_at ASC";
+                     GROUP BY DATE(created_at) ORDER BY label ASC";
     }
 
     $graphStmt = $pdo->prepare($graphSql);
@@ -142,7 +142,7 @@ try {
         SELECT DATE_FORMAT(created_at, '%H:00') as hour_slot, COUNT(*) as order_count
         FROM orders
         WHERE created_at >= ?
-        GROUP BY HOUR(created_at)
+        GROUP BY DATE_FORMAT(created_at, '%H:00')
         ORDER BY order_count DESC
         LIMIT 5
     ";
