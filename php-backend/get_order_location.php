@@ -1,5 +1,5 @@
 <?php
-require 'config.php';
+require_once __DIR__ . '/middleware.php';
 header("Content-Type: application/json");
 // 🔥 Prevent Caching (Crucial for Real-Time Tracking)
 header("Cache-Control: no-cache, no-store, must-revalidate");
@@ -11,23 +11,29 @@ if (!$order_id) {
     exit;
 }
 try {
-    // 1. Try to get LIVE Driver Location directly from the ORDER table 
-    // (We added current_latitude/current_longitude to 'orders' exactly for this reason)
-    $stmt = $pdo->prepare("
+    $authRole = $GLOBALS['AUTH_ROLE'] ?? '';
+    $authUserId = (int)($GLOBALS['AUTH_USER_ID'] ?? 0);
+
+    $sql = "
         SELECT 
             o.current_latitude, 
             o.current_longitude, 
-            o.updated_at,
-            o.status,
-            r.latitude as rest_lat, 
-            r.longitude as rest_lng
+            COALESCE(oll.updated_at, o.created_at) AS updated_at,
+            o.status
         FROM orders o
-        LEFT JOIN restaurants r ON o.restaurant_id = r.id
+        LEFT JOIN order_live_location oll ON oll.order_id = o.id
         WHERE o.id = :order_id
-        LIMIT 1
-    ");
-    $stmt->execute(['order_id' => $order_id]);
-    $order = $stmt->fetch();
+    ";
+    $params = ['order_id' => $order_id];
+    if ($authRole === 'User') {
+        $sql .= " AND o.user_id = :uid";
+        $params['uid'] = $authUserId;
+    }
+    $sql .= " ORDER BY oll.updated_at DESC LIMIT 1";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+    $order = $stmt->fetch(PDO::FETCH_ASSOC);
     if (!$order) {
         echo json_encode(["success" => false, "message" => "Order not found"]);
         exit;
@@ -66,6 +72,7 @@ try {
         "message" => "Location waiting for update..."
     ]);
 } catch (Exception $e) {
-    echo json_encode(["success" => false, "message" => "DB Error: " . $e->getMessage()]);
+    http_response_code(500);
+    echo json_encode(["success" => false, "message" => "Failed to load location"]);
 }
 ?>

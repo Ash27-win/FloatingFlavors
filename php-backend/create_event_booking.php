@@ -1,9 +1,12 @@
 <?php
-require_once "config.php";
+require_once __DIR__ . "/middleware.php";
 
 try {
     // Read POST values safely
     $user_id = $_POST['user_id'] ?? null;
+    if (($GLOBALS['AUTH_ROLE'] ?? '') === 'User') {
+        $user_id = (int) ($GLOBALS['AUTH_USER_ID'] ?? 0);
+    }
     $booking_type = $_POST['booking_type'] ?? null;
 
     if (!$user_id || !$booking_type) {

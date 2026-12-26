@@ -1,0 +1,67 @@
+name: PHP Backend Syntax and Integration Tests
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - 'php-backend/**'
+      - 'testing/backend/**'
+      - '.github/workflows/backend-php-tests.yml'
+  pull_request:
+    branches: [master, main]
+    paths:
+      - 'php-backend/**'
+      - 'testing/backend/**'
+
+jobs:
+  php-syntax-and-integration:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_DATABASE: floating_flavors_db
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo, pdo_mysql, mbstring, json, curl
+
+      - name: Install Composer dependencies
+        run: |
+          cd php-backend
+          composer install --no-interaction --no-progress
+
+      - name: PHP Syntax Lint
+        run: |
+          find php-backend -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Setup Python 3.11 for API & DB Integration Tests
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install test dependencies
+        run: pip install -r testing/requirements.txt mysql-connector-python bcrypt
+
+      - name: Run PHP Backend Pytest Suite
+        if: ${{ vars.RUN_FULL_PHP_INTEGRATION == 'true' }}
+        env:
+          TEST_DB_HOST: 127.0.0.1
+          TEST_DB_PORT: 3306
+          TEST_DB_USER: root
+          TEST_DB_PASSWORD: ''
+        run: |
+          pytest testing/backend/tests/test_php_auth_and_rbac.py testing/backend/tests/test_php_workflows_and_db.py --junitxml=testing/reports/backend_php_junit.xml

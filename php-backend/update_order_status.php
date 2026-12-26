@@ -65,10 +65,13 @@ try {
         $deliveryPartnerId = null;
     }
 
-    // ✅ Check if order exists
-    $checkStmt = $pdo->prepare("SELECT id FROM orders WHERE id = ?");
+    // ✅ Check if order exists & lock row inside transaction to prevent duplicate stock restoration
+    $pdo->beginTransaction();
+    $checkStmt = $pdo->prepare("SELECT id, status FROM orders WHERE id = ? FOR UPDATE");
     $checkStmt->execute([$orderId]);
-    if ($checkStmt->rowCount() === 0) {
+    $existingOrder = $checkStmt->fetch(PDO::FETCH_ASSOC);
+    if (!$existingOrder) {
+        $pdo->rollBack();
         http_response_code(404);
         echo json_encode([
             "status" => false,
@@ -79,22 +82,25 @@ try {
         exit;
     }
 
+    $previousStatus = strtoupper(trim((string) ($existingOrder['status'] ?? '')));
+    $alreadyCancelledOrRejected = in_array($previousStatus, ['REJECTED', 'CANCELLED'], true);
+
     /* ================= 🔄 STOCK RESTORATION LOGIC ================= */
-    // If order is Rejected/Cancelled, we must add the items back to stock.
-    if ($status === 'REJECTED' || $status === 'CANCELLED') {
-        // 1. Get items in this order
-        $itemsStmt = $pdo->prepare("SELECT name, menu_item_id, qty FROM order_items WHERE order_id = ?");
+    // If order transitions into Rejected/Cancelled for the first time, restore stock.
+    if (($status === 'REJECTED' || $status === 'CANCELLED') && !$alreadyCancelledOrRejected) {
+        // 1. Get items in this order (order_items stores name and qty)
+        $itemsStmt = $pdo->prepare("SELECT name, qty FROM order_items WHERE order_id = ?");
         $itemsStmt->execute([$orderId]);
         $orderItems = $itemsStmt->fetchAll(PDO::FETCH_ASSOC);
 
-        // 2. Restore stock
-        $restoreStmt = $pdo->prepare("UPDATE menu_items SET stock = stock + ? WHERE id = ?");
-        $availStmt = $pdo->prepare("UPDATE menu_items SET is_available = 1 WHERE id = ? AND stock > 0");
+        // 2. Restore stock by menu item name
+        $restoreStmt = $pdo->prepare("UPDATE menu_items SET stock = stock + ?, is_available = CASE WHEN stock + ? > 0 THEN 1 ELSE is_available END WHERE name = ?");
 
         foreach ($orderItems as $item) {
-             $restoreStmt->execute([$item['qty'], $item['menu_item_id']]);
-             // If item was auto-disabled (stock=0), re-enable it
-             $availStmt->execute([$item['menu_item_id']]);
+            $qty = (int) ($item['qty'] ?? 0);
+            if ($qty > 0 && !empty($item['name'])) {
+                $restoreStmt->execute([$qty, $qty, $item['name']]);
+            }
         }
     }
     /* ============================================================== */
@@ -145,6 +151,7 @@ try {
     $fetchStmt = $pdo->prepare("SELECT * FROM orders WHERE id = ?");
     $fetchStmt->execute([$orderId]);
     $updatedOrder = $fetchStmt->fetch(PDO::FETCH_ASSOC);
+    $pdo->commit();
 
     // ✅ Success message
     $message = match ($status) {
@@ -244,11 +251,14 @@ try {
     ]);
 
 } catch (Exception $e) {
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
     http_response_code(500);
     echo json_encode([
         "status" => false,
         "success" => false,
-        "message" => "Server error: " . $e->getMessage() . " at Line " . $e->getLine(),
+        "message" => "Server error",
         "data" => null
     ]);
 }

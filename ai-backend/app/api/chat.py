@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import List, Optional, Any
+import os
 import random
 import datetime
 import logging
@@ -267,7 +268,7 @@ def chat(payload: ChatRequest):
         "status", "where is", "delivery", "driver", "location", "address", "cart", "add", "remove"
     ]
     words = message_lower.split()
-    if not any(k in message_lower for k in app_keywords) and len(words) > 2:
+    if not user_states.get(str(user_id)) and not any(k in message_lower for k in app_keywords) and len(words) > 2:
         return ChatResponse(
             reply="I can only answer questions related to Floating Flavors food ordering, event bookings, and delivery services. How can I help you with your dining experience today?",
             confidence=0.99
@@ -315,8 +316,14 @@ def _process_chat(payload: ChatRequest, session_data: dict) -> ChatResponse:
         should_reset = False
         state = user_states[user_id] 
         mode = state.get('mode')
-        
-        if current_intent in STRONG_INTENTS:
+        step = state.get('step')
+
+        is_numeric_step2 = (step == 2 and raw_message.strip().isdigit())
+        is_confirm_step5 = (step == 5 and raw_message.strip().lower() in ('confirm', 'cancel'))
+
+        if is_numeric_step2 or is_confirm_step5:
+            should_reset = False
+        elif current_intent in STRONG_INTENTS:
             should_reset = True
         elif current_intent == 'EVENT':
             if mode == 'event_booking':
@@ -325,7 +332,6 @@ def _process_chat(payload: ChatRequest, session_data: dict) -> ChatResponse:
             else:
                 should_reset = True
         elif current_intent == 'UNKNOWN':
-            step = state['step']
             valid_input = False
             if step == 2: 
                 try:
@@ -337,8 +343,8 @@ def _process_chat(payload: ChatRequest, session_data: dict) -> ChatResponse:
                         valid_input = True
             if step == 2 and not valid_input:
                 should_reset = True
-        
-        if mode == 'event_booking' and current_intent != 'EVENT' and current_intent != 'UNKNOWN':
+
+        if not is_numeric_step2 and not is_confirm_step5 and mode == 'event_booking' and current_intent != 'EVENT' and current_intent != 'UNKNOWN':
              should_reset = True
              
         if should_reset:
@@ -372,7 +378,8 @@ def _process_chat(payload: ChatRequest, session_data: dict) -> ChatResponse:
                         try:
                             booking_id = insert_event_booking(user_id, data['event_type'], data['event_name'], data['event_date'], data['people_count'])
                             del user_states[user_id]
-                            return ChatResponse(type="booking_progress", reply=f"Event booked successfully! Booking ID: {booking_id}. Now you can select menu items: 1. Reply here with 'add [item] to booking {booking_id}' or 2. Visit: http://localhost:3000/menu?booking_id={booking_id} to select from menu list.")
+                            frontend_base = os.getenv("FRONTEND_BASE_URL", "http://localhost:5173").rstrip("/")
+                            return ChatResponse(type="booking_progress", reply=f"Event booked successfully! Booking ID: {booking_id}. Now you can select menu items: 1. Reply here with 'add [item] to booking {booking_id}' or 2. Visit: {frontend_base}/menu?booking_id={booking_id} to select from menu list.")
                         except Exception as e:
                             del user_states[user_id]
                             return ChatResponse(type="booking_progress", reply="Sorry, there was an error booking your event. Please try again.")
@@ -405,7 +412,8 @@ def _process_chat(payload: ChatRequest, session_data: dict) -> ChatResponse:
                         try:
                             booking_id = insert_corporate_booking(user_id, data['company_name'], data['employee_count'], data['contract_duration'], data['service_frequency'])
                             del user_states[user_id]
-                            return ChatResponse(type="booking_progress", reply=f"Corporate booking submitted! Booking ID: {booking_id}. Now you can select menu items: 1. Reply here with 'add [item] to booking {booking_id}' or 2. Visit: http://localhost:3000/menu?booking_id={booking_id} to select from menu list.")
+                            frontend_base = os.getenv("FRONTEND_BASE_URL", "http://localhost:5173").rstrip("/")
+                            return ChatResponse(type="booking_progress", reply=f"Corporate booking submitted! Booking ID: {booking_id}. Now you can select menu items: 1. Reply here with 'add [item] to booking {booking_id}' or 2. Visit: {frontend_base}/menu?booking_id={booking_id} to select from menu list.")
                         except Exception as e:
                             del user_states[user_id]
                             return ChatResponse(type="booking_progress", reply="Sorry, there was an error with your corporate booking. Please try again.")

@@ -1,11 +1,14 @@
 <?php
-require_once "config.php";
-require_once "geocode_address.php";
+require_once __DIR__ . "/middleware.php";
+require_once __DIR__ . "/geocode_address.php";
 
 header("Content-Type: application/json");
 
 $address_id = $_POST['address_id'] ?? null;
 $user_id    = $_POST['user_id'] ?? null;
+if (($GLOBALS['AUTH_ROLE'] ?? '') === 'User') {
+    $user_id = (int) ($GLOBALS['AUTH_USER_ID'] ?? 0);
+}
 $label      = $_POST['label'] ?? '';
 $house      = $_POST['house'] ?? '';
 $area       = $_POST['area'] ?? '';

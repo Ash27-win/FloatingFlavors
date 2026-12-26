@@ -69,7 +69,7 @@ try {
             }
         } catch (Exception $e) {
             http_response_code(401);
-            json_response(false, null, 'Invalid or expired token: ' . $e->getMessage());
+            json_response(false, null, 'Invalid or expired token.');
         }
     }
 

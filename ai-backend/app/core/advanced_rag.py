@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+from pathlib import Path
 import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer
@@ -43,11 +44,15 @@ class AdvancedRAG:
 
     def load_documents(self):
         self.documents = []
-        
+        base_dir = Path(__file__).resolve().parents[2]
+        faqs_path = Path(self.kb_path)
+        if not faqs_path.is_file():
+            faqs_path = base_dir / self.kb_path
+
         # Load FAQs
-        if os.path.exists(self.kb_path):
+        if faqs_path.exists():
             try:
-                with open(self.kb_path, 'r', encoding='utf-8') as f:
+                with open(faqs_path, 'r', encoding='utf-8') as f:
                     data = json.load(f)
                 faqs = data.get('faqs', [])
                 for item in faqs:
@@ -60,11 +65,13 @@ class AdvancedRAG:
             except Exception as e:
                 logging.error(f"Error loading FAQs: {e}")
         else:
-            logging.error(f"FAQs file not found at {self.kb_path}")
-            
+            logging.error(f"FAQs file not found at {faqs_path}")
+
         # Load knowledge_base.json
-        kb_path = 'app/data/knowledge_base.json'
-        if os.path.exists(kb_path):
+        kb_path = Path('app/data/knowledge_base.json')
+        if not kb_path.is_file():
+            kb_path = base_dir / 'app/data/knowledge_base.json'
+        if kb_path.exists():
             try:
                 with open(kb_path, 'r', encoding='utf-8') as f:
                     kb_data = json.load(f)

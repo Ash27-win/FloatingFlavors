@@ -16,8 +16,12 @@ export const ResetPasswordPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters.');
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters.');
+      return;
+    }
+    if (!/[\W_]/.test(password)) {
+      setError('Password must include at least one symbol (e.g., @#$%).');
       return;
     }
     if (password !== confirmPassword) {
@@ -27,7 +31,7 @@ export const ResetPasswordPage: React.FC = () => {
     setLoading(true);
     setError(null);
     try {
-      const resp = await authApi.resetPassword(decodedEmail, password);
+      const resp = await authApi.resetPassword(decodedEmail, password, confirmPassword);
       if (!resp.success) throw new Error(resp.message || 'Password reset failed');
       navigate('/login', { replace: true });
     } catch (err) {

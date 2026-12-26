@@ -11,7 +11,8 @@ function geocodeAddress($address) {
 
     $opts = [
         "http" => [
-            "header" => "User-Agent: FloatingFlavors/1.0\r\n"
+            "header" => "User-Agent: FloatingFlavors/1.0\r\n",
+            "timeout" => 2
         ]
     ];
 

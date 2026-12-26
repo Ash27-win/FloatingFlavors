@@ -1,6 +1,10 @@
 package com.example.floatingflavors.app.core.auth
 
 import android.content.Context
+import com.example.floatingflavors.app.core.data.local.AppDatabase
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 /**
  * TokenManager
@@ -12,10 +16,20 @@ import android.content.Context
  */
 class TokenManager private constructor(context: Context) {
 
-    private val prefs = context.getSharedPreferences(
+    private val appContext = context.applicationContext
+
+    private val prefs = appContext.getSharedPreferences(
         PREF_NAME,
         Context.MODE_PRIVATE
     )
+
+    private fun clearCachedNotifications() {
+        CoroutineScope(Dispatchers.IO).launch {
+            runCatching {
+                AppDatabase.getDatabase(appContext).notificationDao().clearAll()
+            }
+        }
+    }
 
     fun saveTokens(accessToken: String, refreshToken: String) {
         prefs.edit()
@@ -34,6 +48,7 @@ class TokenManager private constructor(context: Context) {
 
     fun clearTokens() {
         prefs.edit().clear().apply()
+        clearCachedNotifications()
     }
 
     companion object {
@@ -55,6 +70,10 @@ class TokenManager private constructor(context: Context) {
     private val KEY_USER_ID = "user_id"
 
     fun saveUserId(id: Int) {
+        val previousId = prefs.getInt(KEY_USER_ID, 0)
+        if (previousId != 0 && previousId != id) {
+            clearCachedNotifications()
+        }
         prefs.edit().putInt(KEY_USER_ID, id).apply()
     }
 
@@ -83,5 +102,6 @@ class TokenManager private constructor(context: Context) {
 
     fun clearAll() {
         prefs.edit().clear().apply()
+        clearCachedNotifications()
     }
 }

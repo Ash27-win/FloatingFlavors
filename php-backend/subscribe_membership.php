@@ -1,9 +1,12 @@
 <?php
-require_once "config.php";
+require_once __DIR__ . "/middleware.php";
 header("Content-Type: application/json");
 
 // Read POST inputs
 $user_id = intval($_POST['user_id'] ?? 0);
+if (($GLOBALS['AUTH_ROLE'] ?? '') === 'User') {
+    $user_id = (int) ($GLOBALS['AUTH_USER_ID'] ?? 0);
+}
 $plan_id = intval($_POST['plan_id'] ?? 0);
 
 if ($user_id <= 0 || $plan_id <= 0) {

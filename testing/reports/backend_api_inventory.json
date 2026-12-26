@@ -1,0 +1,3753 @@
+{
+  "generated_at": "2026-12-26T06:19:04.037615+00:00",
+  "php_total_files": 151,
+  "php_endpoints_count": 105,
+  "php_helpers_count": 8,
+  "php_scripts_or_debug_count": 38,
+  "python_endpoints_count": 3,
+  "php_items": [
+    {
+      "file": "add_menu_item.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "category",
+        "description",
+        "is_available",
+        "name",
+        "price",
+        "stock"
+      ],
+      "files_params": [],
+      "tables": [
+        "menu_items"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\menu\\data\\remote\\MenuApi.kt",
+        "web-app\\src\\services\\adminApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "add_menu_item_demo.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [
+        "category",
+        "description",
+        "isAvailable",
+        "name",
+        "price"
+      ],
+      "json_params": [],
+      "files_params": [
+        "image"
+      ],
+      "tables": [
+        "menu_items"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "add_phone_to_delivery.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "User",
+        "delivery_profiles"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "add_to_cart.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "menu_item_id",
+        "user_id"
+      ],
+      "files_params": [],
+      "tables": [
+        "cart",
+        "cart_items",
+        "menu_items"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\chatbot\\model\\ChatViewModel.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\cart\\CartApi.kt",
+        "web-app\\src\\services\\userApi.ts"
+      ],
+      "frontend_consumer_count": 3
+    },
+    {
+      "file": "admin_broadcast.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": false,
+      "roles_detected": [
+        "admin",
+        "user",
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "body",
+        "target_role",
+        "title"
+      ],
+      "files_params": [],
+      "tables": [
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\notification\\data\\remote\\NotificationApi.kt",
+        "web-app\\src\\services\\adminApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "admin_logout.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\settings\\data\\remote\\AdminSettingsApi.kt",
+        "web-app\\src\\services\\authApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "alter_delivery_profiles.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "User",
+        "delivery_profiles"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "api/add_food_review.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "comment",
+        "menu_item_id",
+        "order_id",
+        "rating",
+        "user_id"
+      ],
+      "files_params": [],
+      "tables": [
+        "food_reviews",
+        "menu_items",
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\menu\\data\\remote\\MenuApi.kt",
+        "web-app\\src\\services\\userApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "api/delivery/chat-send.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [
+        "category",
+        "message"
+      ],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "api/delivery/get_documents.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "delivery_documents"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "api/delivery/profile-update.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [
+        "email",
+        "emergency_contact",
+        "name"
+      ],
+      "json_params": [],
+      "files_params": [
+        "profile_image"
+      ],
+      "tables": [
+        "Delivery",
+        "User",
+        "delivery_profiles",
+        "failed",
+        "users"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "api/delivery/profile.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "delivery_profiles",
+        "users"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "api/delivery/support-call.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [
+        "category"
+      ],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "support_logs"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "api/delivery/support-email.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [
+        "message",
+        "subject"
+      ],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "support_logs"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "api/delivery/upload_document.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [
+        "document_type"
+      ],
+      "json_params": [],
+      "files_params": [
+        "document_file"
+      ],
+      "tables": [
+        "delivery_documents",
+        "document_path"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "api/delivery/vehicle-update.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [
+        "insurance_expiry_date",
+        "model_name",
+        "registration_year",
+        "vehicle_number",
+        "vehicle_type"
+      ],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "Logic",
+        "delivery_profiles",
+        "failed"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "api/delivery/vehicle.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "delivery_profiles"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "api/forgot_password.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "email"
+      ],
+      "files_params": [],
+      "tables": [
+        "password_reset_otp",
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\auth\\data\\remote\\AuthApi.kt",
+        "web-app\\src\\services\\authApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "api/get_food_reviews.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [
+        "filter",
+        "limit",
+        "menu_item_id",
+        "offset"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "food_reviews",
+        "menu_items",
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\menu\\data\\remote\\MenuApi.kt",
+        "web-app\\src\\services\\userApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "api/reset_password.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "confirm_password",
+        "email",
+        "password"
+      ],
+      "files_params": [],
+      "tables": [
+        "Password",
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\auth\\data\\remote\\AuthApi.kt",
+        "web-app\\src\\services\\authApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "api/verify_otp.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "email",
+        "otp"
+      ],
+      "files_params": [],
+      "tables": [
+        "password_reset_otp"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\auth\\data\\remote\\AuthApi.kt",
+        "web-app\\src\\services\\authApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "audit_db.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "audit_db_v3.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "audit_db_v4.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "booking_menu_items_by_booking.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [
+        "booking_id"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "booking_menu_items"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "change_admin_password.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "admins",
+        "failed",
+        "stored"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "check_messaging_schema.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "check_schema.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "menu_items"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "config.php",
+      "kind": "helper",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "Environment"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "create_event_booking.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [
+        "booking_type",
+        "company_name",
+        "contact_person",
+        "contract_duration",
+        "employee_count",
+        "event_date",
+        "event_name",
+        "event_time",
+        "event_type",
+        "notes",
+        "people_count",
+        "service_frequency",
+        "user_id"
+      ],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "event_bookings"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\booking\\BookingApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "create_messaging_schema.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [
+        "admin",
+        "user",
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "CURRENT_TIMESTAMP"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "cron_check_compliance.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [
+        "test_mode"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "delivery_profiles",
+        "notifications",
+        "your"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "debug_data.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "user_addresses",
+        "user_profiles",
+        "users"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "debug_dates.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "orders"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "debug_delivery_person.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "delivery_person"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "debug_delivery_schema.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "debug_login.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [
+        "user"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "users"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "debug_profile.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "user_profiles"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "debug_schema.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "debug_schema_2.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "debug_user_4.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "delivery_partners",
+        "user_profiles",
+        "users"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "delete_menu_item.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "id"
+      ],
+      "files_params": [],
+      "tables": [
+        "menu_items"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\menu\\data\\remote\\MenuApi.kt",
+        "web-app\\src\\services\\adminApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "delete_notification.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "notification_id"
+      ],
+      "files_params": [],
+      "tables": [
+        "notifications"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\notification\\data\\remote\\NotificationApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 3
+    },
+    {
+      "file": "delivery_accept_order.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [
+        "delivery_partner_id",
+        "order_id"
+      ],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "orders"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryApi.kt",
+        "web-app\\src\\services\\deliveryApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "delivery_dashboard.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "orders",
+        "user_profiles",
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryApi.kt",
+        "web-app\\src\\services\\deliveryApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "delivery_logout.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "delivery_partner_id"
+      ],
+      "files_params": [],
+      "tables": [
+        "delivery_partners"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "delivery_tracking.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [
+        "order_id",
+        "type"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "orders",
+        "user_addresses"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryTrackingApi.kt",
+        "web-app\\src\\services\\deliveryApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "fix_db.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "fix_vehicle_schema.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "complete",
+        "delivery_profiles"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "geocode_address.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "get_admin_analytics.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "admin",
+        "user"
+      ],
+      "get_params": [
+        "period"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "menu_items",
+        "order_items",
+        "orders",
+        "users",
+        "via"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\admin\\data\\remote\\AdminApi.kt",
+        "web-app\\src\\services\\adminApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "get_admin_prefs.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "admin"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "admin_notification_prefs"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "get_admin_settings.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "admin"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "admin_notification_prefs",
+        "admins",
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\settings\\data\\remote\\AdminSettingsApi.kt",
+        "web-app\\src\\services\\adminApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "get_booking_menu_items.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [
+        "booking_id"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "booking_menu_items"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\booking\\BookingApi.kt"
+      ],
+      "frontend_consumer_count": 1
+    },
+    {
+      "file": "get_booking_menu_summary.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [
+        "booking_id"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "booking_menu_items",
+        "event_bookings",
+        "menu_items"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\booking\\BookingApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\booking_checkout\\CheckoutSummaryApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 3
+    },
+    {
+      "file": "get_booking_Review.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [
+        "booking_id"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "booking_menu_items",
+        "event_bookings",
+        "menu_items"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "get_cart.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [
+        "user_id"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "cart",
+        "cart_items",
+        "menu_items"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\cart\\CartApi.kt",
+        "web-app\\src\\services\\userApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "get_checkout_summary.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [
+        "user_id"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "cart",
+        "cart_items",
+        "menu_items"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\cart\\CheckoutApi.kt",
+        "web-app\\src\\services\\userApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "get_delivery_documents.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "delivery_documents"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryApi.kt",
+        "web-app\\src\\services\\deliveryApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "get_delivery_profile.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "delivery_profiles",
+        "orders",
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryApi.kt",
+        "web-app\\src\\services\\deliveryApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "get_driver_earnings.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "admin",
+        "delivery"
+      ],
+      "get_params": [
+        "driver_id"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "orders"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryApi.kt",
+        "web-app\\src\\services\\deliveryApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "get_event_bookings.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "event_bookings"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\order\\data\\remote\\OrdersApi.kt",
+        "web-app\\src\\services\\adminApi.ts",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 3
+    },
+    {
+      "file": "get_live_location.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "admin"
+      ],
+      "get_params": [
+        "order_id"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "orders",
+        "restaurants"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\tracking\\OrderTrackingApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "get_menu.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "menu_items"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\menu\\data\\remote\\MenuApi.kt",
+        "web-app\\src\\services\\adminApi.ts",
+        "web-app\\src\\services\\userApi.ts"
+      ],
+      "frontend_consumer_count": 3
+    },
+    {
+      "file": "get_menu_demo.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "get_menu",
+        "menu_items"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "get_menu_for_booking.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "menu_items"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\booking\\BookingApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\booking\\BookingMenuApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 3
+    },
+    {
+      "file": "get_menu_smart_filter.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "cuisines",
+        "dietary"
+      ],
+      "files_params": [],
+      "tables": [
+        "menu_filters",
+        "menu_items"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\booking\\BookingApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "get_notifications.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": true,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [
+        "limit",
+        "offset"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "notifications"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\notification\\data\\remote\\NotificationApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 3
+    },
+    {
+      "file": "get_order_detail.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "admin",
+        "delivery"
+      ],
+      "get_params": [
+        "id"
+      ],
+      "post_params": [],
+      "json_params": [
+        "id"
+      ],
+      "files_params": [],
+      "tables": [
+        "order_items",
+        "orders",
+        "user_addresses",
+        "user_profiles"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\order\\data\\remote\\OrdersApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\order\\UserOrdersApi.kt",
+        "web-app\\src\\services\\adminApi.ts",
+        "web-app\\src\\services\\deliveryApi.ts"
+      ],
+      "frontend_consumer_count": 6
+    },
+    {
+      "file": "get_order_location.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [
+        "order_id"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "orders",
+        "restaurants"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryTrackingApi.kt"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "get_orders.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "user"
+      ],
+      "get_params": [
+        "user_id"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "order_items",
+        "orders",
+        "user_addresses",
+        "user_profiles"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\order\\data\\remote\\OrdersApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "get_orders_counts.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "admin"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "orders"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\order\\data\\remote\\OrdersApi.kt",
+        "web-app\\src\\services\\adminApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "get_orders_server.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "admin"
+      ],
+      "get_params": [
+        "limit",
+        "offset",
+        "query",
+        "status"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "order_items",
+        "orders",
+        "user_addresses",
+        "user_profiles"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\order\\data\\remote\\OrdersApi.kt",
+        "web-app\\src\\services\\adminApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "get_route.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [
+        "end_lat",
+        "end_lng",
+        "start_lat",
+        "start_lng"
+      ],
+      "post_params": [],
+      "json_params": [
+        "paths"
+      ],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryTrackingApi.kt"
+      ],
+      "frontend_consumer_count": 1
+    },
+    {
+      "file": "get_user_active_booking.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [
+        "user_id"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "event_bookings"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\booking\\BookingApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "get_user_details_admin.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "admin",
+        "delivery"
+      ],
+      "get_params": [
+        "user_id"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "orders",
+        "request",
+        "user_addresses",
+        "user_profiles",
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\admin\\data\\remote\\AdminApi.kt",
+        "web-app\\src\\services\\adminApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "get_user_home.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": false,
+      "roles_detected": [
+        "user"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "INFORMATION_SCHEMA",
+        "menu_items",
+        "orders",
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\remote\\HomeApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\remote\\dto\\ApiHomeResponse.kt",
+        "web-app\\src\\services\\authApi.ts",
+        "web-app\\src\\services\\userApi.ts"
+      ],
+      "frontend_consumer_count": 4
+    },
+    {
+      "file": "get_users_by_role.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "admin",
+        "user",
+        "delivery"
+      ],
+      "get_params": [
+        "role",
+        "search"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "user_profiles",
+        "users",
+        "with"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\admin\\data\\remote\\AdminApi.kt",
+        "web-app\\src\\services\\adminApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "get_vehicle_info.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "delivery_profiles"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryApi.kt",
+        "web-app\\src\\services\\deliveryApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "GoogleAccessToken.php",
+      "kind": "helper",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "inspect_delivery_schema.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "login.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [
+        "user"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "email",
+        "password",
+        "role"
+      ],
+      "files_params": [],
+      "tables": [
+        "refresh_tokens",
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\auth\\data\\remote\\AuthApi.kt",
+        "web-app\\src\\services\\authApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "logout.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "refresh_token"
+      ],
+      "files_params": [],
+      "tables": [
+        "refresh_tokens"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "mark_arrived.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [
+        "order_id"
+      ],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "orders"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryTrackingApi.kt",
+        "web-app\\src\\services\\deliveryApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "mark_booking_paid.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [
+        "booking_id",
+        "method",
+        "txn_id"
+      ],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "payment_transactions"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\booking_checkout\\PaymentApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "mark_notification_read.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "notification_id"
+      ],
+      "files_params": [],
+      "tables": [
+        "notifications"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\notification\\data\\remote\\NotificationApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 3
+    },
+    {
+      "file": "membership.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [
+        "user_id"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "membership_plans",
+        "user_memberships"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\membership\\MembershipApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "menu_helpers.php",
+      "kind": "helper",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "common",
+        "uploads"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "middleware.php",
+      "kind": "helper",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "order_payment_helpers.php",
+      "kind": "helper",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "payment_transactions"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "order_tracking_details.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "admin",
+        "delivery"
+      ],
+      "get_params": [
+        "order_id",
+        "type"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "delivery_person",
+        "event_bookings",
+        "order_live_location",
+        "orders",
+        "user_addresses"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\tracking\\OrderTrackingApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 3
+    },
+    {
+      "file": "place_order.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "admin"
+      ],
+      "get_params": [],
+      "post_params": [
+        "include_membership",
+        "membership_plan_id",
+        "payment_method",
+        "user_address_id",
+        "user_id"
+      ],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "ORDERS",
+        "ORDER_ITEMS",
+        "cart",
+        "cart_items",
+        "membership_plans",
+        "menu_items",
+        "order_items",
+        "orders",
+        "user_memberships",
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\cart\\CheckoutApi.kt",
+        "web-app\\src\\services\\userApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "refresh_token.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [
+        "user"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "refresh_token"
+      ],
+      "files_params": [],
+      "tables": [
+        "refresh_tokens",
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\core\\network\\TokenAuthenticator.kt",
+        "web-app\\src\\services\\httpClient.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "register.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [
+        "admin",
+        "user"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "confirmPassword",
+        "email",
+        "name",
+        "password",
+        "role"
+      ],
+      "files_params": [],
+      "tables": [
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\auth\\data\\remote\\AuthApi.kt",
+        "web-app\\src\\services\\authApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "remove_cart_item.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [
+        "cart_item_id"
+      ],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "cart_items"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\cart\\CartApi.kt",
+        "web-app\\src\\services\\userApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "research_db_v2.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "review_helpers.php",
+      "kind": "helper",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "compact",
+        "menu_items"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "save_booking_menu.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "booking_id",
+        "items"
+      ],
+      "files_params": [],
+      "tables": [
+        "booking_menu_items",
+        "quantity"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\booking\\BookingApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\booking\\BookingMenuApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 3
+    },
+    {
+      "file": "save_booking_menu_items.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "booking_id",
+        "items"
+      ],
+      "files_params": [],
+      "tables": [
+        "booking_menu_items"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "send_delivery_notification.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": false,
+      "roles_detected": [
+        "admin",
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "body",
+        "partner_ids",
+        "reference_id",
+        "target_type",
+        "title",
+        "type"
+      ],
+      "files_params": [],
+      "tables": [
+        "users"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "send_notification_helper.php",
+      "kind": "helper",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [
+        "admin",
+        "user",
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "JSON",
+        "fcm_tokens",
+        "notifications"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "settings_toggle_notification.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [
+        "enabled"
+      ],
+      "json_params": [
+        "enabled"
+      ],
+      "files_params": [],
+      "tables": [
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\settings\\UserSettingsApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\presentation\\settings\\SettingsScreen.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 3
+    },
+    {
+      "file": "settings_update_language.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [
+        "language"
+      ],
+      "json_params": [
+        "language"
+      ],
+      "files_params": [],
+      "tables": [
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\settings\\UserSettingsApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\presentation\\settings\\SettingsScreen.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 3
+    },
+    {
+      "file": "settings_update_profile.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [
+        "alt_phone",
+        "area",
+        "city",
+        "email",
+        "house",
+        "landmark",
+        "name",
+        "phone",
+        "pincode"
+      ],
+      "json_params": [],
+      "files_params": [
+        "profile_image"
+      ],
+      "tables": [
+        "user_addresses",
+        "user_profiles",
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\settings\\EditProfileApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\settings\\UserSettingsApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 3
+    },
+    {
+      "file": "subscribe_membership.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [
+        "plan_id",
+        "user_id"
+      ],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "membership_plans",
+        "payment_transactions",
+        "user_memberships"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\membership\\MembershipApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "test.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "test_addresses.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "orders",
+        "user_addresses"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "test_analytics_standalone.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [
+        "admin"
+      ],
+      "get_params": [
+        "period"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "order_items",
+        "orders"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "test_analytics_wrapper.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "admin"
+      ],
+      "get_params": [
+        "period"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "test_delivery_apis_v2.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "delivery_profiles",
+        "for",
+        "test_api",
+        "used",
+        "users"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "test_delivery_push.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "fcm_tokens"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "test_env_setup.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "test_fcm_auth.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "test_profile_api.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "delivery_profiles",
+        "users"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "test_validation.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "update_admin_avatar.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "admin"
+      ],
+      "get_params": [],
+      "post_params": [
+        "admin_id"
+      ],
+      "json_params": [],
+      "files_params": [
+        "avatar"
+      ],
+      "tables": [
+        "admins",
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\settings\\data\\remote\\AdminSettingsApi.kt",
+        "web-app\\src\\services\\adminApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "update_admin_prefs.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "admin_id",
+        "ai_insights",
+        "customer_feedback",
+        "low_stock_alerts",
+        "new_order_alerts"
+      ],
+      "files_params": [],
+      "tables": [
+        "admin_notification_prefs"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\settings\\data\\remote\\AdminSettingsApi.kt",
+        "web-app\\src\\services\\adminApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "update_admin_profile.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [
+        "admin"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "Users",
+        "admins",
+        "blocked",
+        "primary",
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\admin\\data\\remote\\AdminApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\settings\\data\\remote\\AdminSettingsApi.kt",
+        "web-app\\src\\services\\adminApi.ts"
+      ],
+      "frontend_consumer_count": 3
+    },
+    {
+      "file": "update_admin_settings.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [
+        "admin"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "Users",
+        "admins",
+        "blocked",
+        "primary",
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\settings\\data\\remote\\AdminSettingsApi.kt"
+      ],
+      "frontend_consumer_count": 1
+    },
+    {
+      "file": "update_booking_status.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [
+        "booking_id",
+        "status"
+      ],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "event_bookings"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\order\\data\\remote\\OrdersApi.kt",
+        "web-app\\src\\services\\adminApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "update_cart_item.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "action",
+        "cart_item_id"
+      ],
+      "files_params": [],
+      "tables": [
+        "cart_items",
+        "menu_items"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\cart\\CartApi.kt",
+        "web-app\\src\\services\\userApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "update_db_schema.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "failed"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "update_delivery_profile.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [
+        "email",
+        "emergency_contact",
+        "name",
+        "phone"
+      ],
+      "json_params": [],
+      "files_params": [
+        "profile_image"
+      ],
+      "tables": [
+        "Delivery",
+        "User",
+        "delivery_profiles",
+        "failed",
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryApi.kt",
+        "web-app\\src\\services\\deliveryApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "update_delivery_schema_v2.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "CURRENT_TIMESTAMP",
+        "delivery_profiles",
+        "profile",
+        "tier"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "update_delivery_schema_v3.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "User",
+        "delivery_profiles"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "update_document_expiry_schema.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "User",
+        "delivery_documents"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "update_fcm_token.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "user"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "device_info",
+        "fcm_token"
+      ],
+      "files_params": [],
+      "tables": [
+        "fcm_tokens",
+        "timestamp"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\auth\\data\\remote\\AuthApi.kt"
+      ],
+      "frontend_consumer_count": 1
+    },
+    {
+      "file": "update_live_location.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [
+        "delivery_partner_id",
+        "lat",
+        "lng",
+        "order_id"
+      ],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "latitude",
+        "order_live_location",
+        "orders",
+        "output"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\tracking\\OrderTrackingApi.kt"
+      ],
+      "frontend_consumer_count": 1
+    },
+    {
+      "file": "update_menu_availability.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "id",
+        "is_available"
+      ],
+      "files_params": [],
+      "tables": [
+        "menu_items"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\menu\\data\\remote\\MenuApi.kt",
+        "web-app\\src\\services\\adminApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "update_menu_item.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "available",
+        "category",
+        "description",
+        "id",
+        "is_available",
+        "item_id",
+        "menu_item_id",
+        "name",
+        "price",
+        "quantity",
+        "stock",
+        "stock_count"
+      ],
+      "files_params": [],
+      "tables": [
+        "menu_items",
+        "succeeds"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\menu\\data\\remote\\MenuApi.kt",
+        "web-app\\src\\services\\adminApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "update_order_location.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [
+        "delivery_partner_id",
+        "lat",
+        "lng",
+        "order_id"
+      ],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "latitude",
+        "order_live_location",
+        "orders",
+        "successful"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\admin\\presentation\\tracking\\data\\AdminLocationApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\presentation\\tracking\\data\\DeliveryLocationApi.kt",
+        "web-app\\src\\services\\deliveryApi.ts"
+      ],
+      "frontend_consumer_count": 4
+    },
+    {
+      "file": "update_order_status.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "admin",
+        "user",
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [
+        "delivery_partner_id",
+        "order_id",
+        "reject_reason",
+        "status"
+      ],
+      "files_params": [],
+      "tables": [
+        "fcm_tokens",
+        "menu_items",
+        "order",
+        "order_items",
+        "orders"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\order\\data\\remote\\OrdersApi.kt",
+        "web-app\\src\\services\\adminApi.ts",
+        "web-app\\src\\services\\deliveryApi.ts"
+      ],
+      "frontend_consumer_count": 4
+    },
+    {
+      "file": "update_schema_reviews.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "failed"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "update_schema_stock.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "menu_items",
+        "needed"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "update_vehicle_info.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [
+        "insurance_expiry_date",
+        "model_name",
+        "registration_year",
+        "vehicle_number",
+        "vehicle_type"
+      ],
+      "json_params": [],
+      "files_params": [
+        "vehicleImage",
+        "vehicle_image"
+      ],
+      "tables": [
+        "delivery_profiles",
+        "failed"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryApi.kt",
+        "web-app\\src\\services\\deliveryApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "upload_delivery_document.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [
+        "document_type",
+        "type"
+      ],
+      "json_params": [],
+      "files_params": [
+        "document",
+        "file"
+      ],
+      "tables": [
+        "delivery_documents"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\delivery\\data\\DeliveryApi.kt",
+        "web-app\\src\\services\\deliveryApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "upload_vehicle_image.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [
+        "vehicleImage",
+        "vehicle_image"
+      ],
+      "tables": [
+        "Database",
+        "delivery_profiles"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "user_address_add.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [
+        "area",
+        "city",
+        "house",
+        "label",
+        "landmark",
+        "pincode",
+        "user_id"
+      ],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "user_addresses"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\settings\\AddressApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "user_address_delete.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [
+        "address_id"
+      ],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "user_addresses"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\settings\\AddressApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "user_address_set_default.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [
+        "address_id",
+        "user_id"
+      ],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "user_addresses"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\booking_checkout\\AddressCheckoutApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\settings\\AddressApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 3
+    },
+    {
+      "file": "user_address_update.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [
+        "address_id",
+        "area",
+        "city",
+        "house",
+        "is_default",
+        "label",
+        "landmark",
+        "pincode",
+        "user_id"
+      ],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "user_addresses"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\settings\\AddressApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "user_addresses_get.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "admin"
+      ],
+      "get_params": [
+        "user_id"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "user_addresses"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\booking_checkout\\AddressCheckoutApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\booking_checkout\\CheckoutSummaryApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\settings\\AddressApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 4
+    },
+    {
+      "file": "user_delete_account.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "admin"
+      ],
+      "get_params": [],
+      "post_params": [
+        "user_id"
+      ],
+      "json_params": [
+        "user_id"
+      ],
+      "files_params": [],
+      "tables": [
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\settings\\UserSettingsApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "user_logout.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\settings\\UserSettingsApi.kt",
+        "web-app\\src\\services\\authApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "user_profile_get.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "admin"
+      ],
+      "get_params": [
+        "user_id"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "user_addresses",
+        "user_profiles",
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\order\\UserOrdersApi.kt",
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\settings\\EditProfileApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 3
+    },
+    {
+      "file": "user_settings_get.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": true,
+      "uses_middleware": true,
+      "roles_detected": [
+        "admin"
+      ],
+      "get_params": [
+        "user_id"
+      ],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "user_profiles",
+        "users"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\settings\\UserSettingsApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "utils.php",
+      "kind": "helper",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": true,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "verify_delivery_api.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [
+        "delivery"
+      ],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "delivery_profiles",
+        "test_api",
+        "users"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "verify_delivery_api_v3.php",
+      "kind": "endpoint",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "Name",
+        "Vehicle",
+        "delivery_profiles",
+        "global",
+        "not",
+        "users"
+      ],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    },
+    {
+      "file": "verify_payment.php",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [
+        "payment_status",
+        "reference_id"
+      ],
+      "json_params": [],
+      "files_params": [],
+      "tables": [
+        "membership_plans",
+        "payment_transactions",
+        "status",
+        "user_memberships"
+      ],
+      "frontend_consumers": [
+        "android-frontend\\app\\src\\main\\java\\com\\example\\floatingflavors\\app\\feature\\user\\data\\membership\\MembershipApi.kt",
+        "web-app\\src\\services\\userFeaturesApi.ts"
+      ],
+      "frontend_consumer_count": 2
+    },
+    {
+      "file": "ws_server.php",
+      "kind": "script_or_debug",
+      "methods": [
+        "GET/POST"
+      ],
+      "auth_required": false,
+      "uses_middleware": false,
+      "roles_detected": [],
+      "get_params": [],
+      "post_params": [],
+      "json_params": [],
+      "files_params": [],
+      "tables": [],
+      "frontend_consumers": [],
+      "frontend_consumer_count": 0
+    }
+  ],
+  "python_items": [
+    {
+      "file": "ai-backend/app/main.py",
+      "endpoint": "GET /",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": false,
+      "roles_detected": [
+        "Public"
+      ],
+      "tables": [],
+      "status": "Implemented"
+    },
+    {
+      "file": "ai-backend/app/api/chat.py",
+      "endpoint": "GET /health",
+      "kind": "endpoint",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": false,
+      "roles_detected": [
+        "Public"
+      ],
+      "tables": [],
+      "status": "Implemented"
+    },
+    {
+      "file": "ai-backend/app/api/chat.py",
+      "endpoint": "POST /chat",
+      "kind": "endpoint",
+      "methods": [
+        "POST"
+      ],
+      "auth_required": false,
+      "roles_detected": [
+        "User",
+        "Admin",
+        "Delivery"
+      ],
+      "tables": [
+        "orders",
+        "order_items",
+        "event_bookings",
+        "menu_items",
+        "users"
+      ],
+      "status": "Implemented"
+    }
+  ]
+}

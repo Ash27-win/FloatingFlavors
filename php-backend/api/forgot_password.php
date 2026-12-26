@@ -21,16 +21,28 @@ $otp = random_int(100000, 999999);
 // Fix: Use MySQL DATE_ADD(NOW(), ...) to handle timezone matching perfectly
 $stmt = $pdo->prepare("INSERT INTO password_reset_otp (email, otp, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 10 MINUTE))");
 $stmt->execute([$email, $otp]);
+$smtpHost = getenv('SMTP_HOST') ?: 'smtp.gmail.com';
+$smtpUser = getenv('SMTP_USER') ?: '';
+$smtpPass = getenv('SMTP_PASS') ?: '';
+$smtpPort = (int)(getenv('SMTP_PORT') ?: 587);
+$smtpFrom = getenv('SMTP_FROM') ?: $smtpUser;
+
+if ($smtpUser === '' || $smtpPass === '') {
+    echo json_encode(["success" => false, "message" => "SMTP service not configured"]);
+    exit;
+}
+
 try {
     $mail = new PHPMailer(true);
     $mail->isSMTP();
-    $mail->Host       = "smtp.gmail.com";
+    $mail->Timeout    = 3;
+    $mail->Host       = $smtpHost;
     $mail->SMTPAuth   = true;
-    $mail->Username   = "amsaashwin@gmail.com";
-    $mail->Password   = "lrgcknvstioxeueq"; // Check if this is correct
+    $mail->Username   = $smtpUser;
+    $mail->Password   = $smtpPass;
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-    $mail->Port       = 587;
-    $mail->setFrom("amsaashwin@gmail.com", "Floating Flavors");
+    $mail->Port       = $smtpPort;
+    $mail->setFrom($smtpFrom, "Floating Flavors");
     $mail->addAddress($email);
     $mail->Subject = "Floating Flavors - Password Reset OTP";
     $mail->Body    = "Your OTP is $otp.\n\nValid for 10 minutes.";

@@ -1,0 +1,185 @@
+[
+  {
+    "defect_id": "DEF-BE-001",
+    "title": "Unauthenticated access and missing RBAC on Admin/Staff/Cart PHP endpoints",
+    "severity": "Critical",
+    "affected_files": [
+      "php-backend/add_menu_item.php",
+      "php-backend/delete_menu_item.php",
+      "php-backend/update_menu_item.php",
+      "php-backend/update_menu_availability.php",
+      "php-backend/delivery_accept_order.php",
+      "php-backend/update_booking_status.php",
+      "php-backend/mark_booking_paid.php",
+      "php-backend/update_admin_profile.php",
+      "php-backend/update_admin_prefs.php",
+      "php-backend/update_admin_settings.php",
+      "php-backend/change_admin_password.php",
+      "php-backend/add_to_cart.php",
+      "php-backend/get_cart.php",
+      "php-backend/update_cart_item.php",
+      "php-backend/remove_cart_item.php",
+      "php-backend/get_checkout_summary.php"
+    ],
+    "root_cause": "Endpoints included config.php directly instead of middleware.php and lacked requireRole() / user ownership checks, allowing unauthenticated mutations and cross-user IDOR.",
+    "fix_applied": "Enforced JWT authentication via middleware.php, added requireRole() helper in middleware.php, restricted Admin/Delivery endpoints by role, and bound User cart/checkout queries to AUTH_USER_ID.",
+    "regression_result": "PASSED (15 unauthenticated checks + cross-role RBAC + IDOR tests pass)"
+  },
+  {
+    "defect_id": "DEF-BE-002",
+    "title": "HTTP 500 SQL crash on order cancellation/rejection in update_order_status.php",
+    "severity": "Critical",
+    "affected_files": [
+      "php-backend/update_order_status.php"
+    ],
+    "root_cause": "Stock restoration queried SELECT name, menu_item_id, qty FROM order_items, but order_items table has no menu_item_id column (only id, order_id, name, qty).",
+    "fix_applied": "Updated stock restoration query to select name, qty from order_items and restore menu_items.stock and is_available matched by name.",
+    "regression_result": "PASSED (test_cart_checkout_place_order_and_cancellation_stock_restore restores stock and returns HTTP 200)"
+  },
+  {
+    "defect_id": "DEF-BE-003",
+    "title": "PHP Warning HTML output corrupting JSON response in mark_booking_paid.php & config.php",
+    "severity": "High",
+    "affected_files": [
+      "php-backend/mark_booking_paid.php",
+      "php-backend/config.php"
+    ],
+    "root_cause": "mark_booking_paid.php accessed $_POST['txn_id'] and $_POST['method'] without null coalescing, and PHP display_errors emitted HTML warnings before JSON.",
+    "fix_applied": "Set ini_set('display_errors', '0') in config.php and added POST method check, null-safe input reading, and 400 validation in mark_booking_paid.php.",
+    "regression_result": "PASSED (test_event_booking_and_payment_workflow verified clean JSON without HTML warnings)"
+  },
+  {
+    "defect_id": "DEF-BE-004",
+    "title": "Internal JWT exception leakage in middleware.php",
+    "severity": "Medium",
+    "affected_files": [
+      "php-backend/middleware.php"
+    ],
+    "root_cause": "401 response included 'error' => $e->getMessage(), exposing internal JWT decode details.",
+    "fix_applied": "Removed raw exception message from 401 JSON output.",
+    "regression_result": "PASSED (test_jwt_validation_missing_tampered_expired)"
+  },
+  {
+    "defect_id": "DEF-BE-005",
+    "title": "Undefined array key bug in update_menu_item.php when 'available' alias is used",
+    "severity": "Medium",
+    "affected_files": [
+      "php-backend/update_menu_item.php"
+    ],
+    "root_cause": "Line 87 read $input['is_available'] instead of $rawAvailable when parsing boolean flag.",
+    "fix_applied": "Passed $rawAvailable to menuParseBoolFlag($rawAvailable).",
+    "regression_result": "PASSED (PHP lint + menu CRUD tests)"
+  },
+  {
+    "defect_id": "DEF-BE-006",
+    "title": "Hardcoded DB credentials & JWT secret in config.php without env-var override",
+    "severity": "High",
+    "affected_files": [
+      "php-backend/config.php"
+    ],
+    "root_cause": "DB_HOST, DB_NAME, DB_USER, DB_PASSWORD, JWT_SECRET, GRAPHHOPPER_API_KEY were hardcoded constants.",
+    "fix_applied": "Added getenv() overrides with local development fallbacks.",
+    "regression_result": "PASSED (Isolated test DB suite runs via env vars without touching production DB)"
+  },
+  {
+    "defect_id": "DEF-BE-007",
+    "title": "AdvancedRAG fails to load FAQs/KB when launched outside ai-backend working directory",
+    "severity": "High",
+    "affected_files": [
+      "ai-backend/app/core/advanced_rag.py"
+    ],
+    "root_cause": "Relative paths 'app/data/faqs.json' and 'app/data/knowledge_base.json' were only checked against CWD.",
+    "fix_applied": "Added fallback resolution relative to Path(__file__).resolve().parents[2] (ai-backend root).",
+    "regression_result": "PASSED (test_rag_pipeline_retrieval loads all documents from repo root)"
+  },
+  {
+    "defect_id": "DEF-BE-008",
+    "title": "Hardcoded localhost:3000 booking links in ai-backend/app/api/chat.py",
+    "severity": "Medium",
+    "affected_files": [
+      "ai-backend/app/api/chat.py"
+    ],
+    "root_cause": "Event and corporate booking confirmations returned hardcoded http://localhost:3000/menu URLs.",
+    "fix_applied": "Replaced with configurable FRONTEND_BASE_URL environment variable (default http://localhost:5173).",
+    "regression_result": "PASSED (Python AI tests pass)"
+  },
+  {
+    "defect_id": "DEF-BE-009",
+    "title": "Duplicate order cancellation caused double stock restoration & lacked transaction lock",
+    "severity": "Critical",
+    "affected_files": [
+      "php-backend/update_order_status.php"
+    ],
+    "root_cause": "update_order_status.php restored stock whenever status was CANCELLED/REJECTED without checking previous order status or wrapping updates in a DB transaction with FOR UPDATE.",
+    "fix_applied": "Wrapped order update + stock restoration in beginTransaction()/commit()/rollBack() with SELECT ... FOR UPDATE and skipped stock restoration when order was already CANCELLED or REJECTED.",
+    "regression_result": "PASSED (test_duplicate_order_cancellation_does_not_double_restore_stock & test_concurrent_order_cancellation_stock_consistency)"
+  },
+  {
+    "defect_id": "DEF-BE-010",
+    "title": "get_live_location.php and get_order_location.php crashed on nonexistent 'restaurants' table & 'o.updated_at' column",
+    "severity": "High",
+    "affected_files": [
+      "php-backend/get_live_location.php",
+      "php-backend/get_order_location.php"
+    ],
+    "root_cause": "Both endpoints joined nonexistent table `restaurants` and selected nonexistent column `o.updated_at`, causing SQLSTATE[42S02] errors on every call; get_order_location.php also lacked JWT auth.",
+    "fix_applied": "Rewrote queries to join `order_live_location` (`COALESCE(oll.updated_at, o.created_at)`) and added JWT auth + user ownership check to get_order_location.php.",
+    "regression_result": "PASSED (test_live_location_update_and_retrieval_no_sql_crash)"
+  },
+  {
+    "defect_id": "DEF-BE-011",
+    "title": "Missing JWT/RBAC/IDOR protection on delivery location, user address, booking, membership & review endpoints",
+    "severity": "Critical",
+    "affected_files": [
+      "php-backend/update_live_location.php",
+      "php-backend/update_order_location.php",
+      "php-backend/mark_arrived.php",
+      "php-backend/user_address_add.php",
+      "php-backend/user_address_update.php",
+      "php-backend/user_address_delete.php",
+      "php-backend/user_address_set_default.php",
+      "php-backend/api/add_food_review.php",
+      "php-backend/create_event_booking.php",
+      "php-backend/get_event_bookings.php",
+      "php-backend/get_user_active_booking.php",
+      "php-backend/subscribe_membership.php",
+      "php-backend/verify_payment.php"
+    ],
+    "root_cause": "Endpoints used config.php instead of middleware.php and trusted client-supplied user_id/address_id without verifying JWT role or ownership; update_order_location.php also enabled display_errors=1.",
+    "fix_applied": "Enforced middleware.php + requireRole()/AUTH_USER_ID ownership checks across all 13 endpoints and set display_errors=0 in update_order_location.php.",
+    "regression_result": "PASSED (49 protected endpoint JWT checks + cross-role & IDOR suites)"
+  },
+  {
+    "defect_id": "DEF-BE-012",
+    "title": "Hardcoded Gmail SMTP app password & missing SMTP timeout in forgot_password.php",
+    "severity": "Critical",
+    "affected_files": [
+      "php-backend/api/forgot_password.php"
+    ],
+    "root_cause": "Plaintext Gmail SMTP credentials were hardcoded in source code and PHPMailer had no Timeout set, causing request hangs when SMTP is unreachable.",
+    "fix_applied": "Replaced hardcoded credentials with getenv('SMTP_HOST'/'SMTP_USER'/'SMTP_PASS'/'SMTP_PORT'/'SMTP_FROM') and set $mail->Timeout = 3.",
+    "regression_result": "PASSED (test_password_reset_otp_flow_and_mysql_transaction_rollback)"
+  },
+  {
+    "defect_id": "DEF-BE-013",
+    "title": "AI db_loader.insert_booking_menu referenced nonexistent columns and masked DB errors",
+    "severity": "High",
+    "affected_files": [
+      "ai-backend/app/db/db_loader.py"
+    ],
+    "root_cause": "insert_booking_menu inserted (menu_item_name, added_at) into booking_menu_items instead of (menu_item_id, price_snapshot) and returned True on mysql.connector.Error.",
+    "fix_applied": "Resolved menu_item_id and price from menu_items by name, inserted valid schema columns, and returned False on DB error.",
+    "regression_result": "PASSED (test_db_loader_insert_booking_menu_real_schema)"
+  },
+  {
+    "defect_id": "DEF-BE-014",
+    "title": "AI multi-step event booking aborted at step 2/4 due to intent override & domain keyword filter",
+    "severity": "High",
+    "affected_files": [
+      "ai-backend/app/api/chat.py"
+    ],
+    "root_cause": "Entering numeric guest count ('40') at step 2 classified as TRACKING (a STRONG_INTENT), resetting active booking state; theme strings >2 words triggered the stateless domain filter.",
+    "fix_applied": "Preserved active booking state for numeric step-2 guest counts and confirm/cancel at step 5, and bypassed stateless >2-word keyword filter while user_states[user_id] is active.",
+    "regression_result": "PASSED (test_ai_event_booking_multistep_flow)"
+  }
+]

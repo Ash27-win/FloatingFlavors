@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "generated_at": "2026-12-23T13:25:38Z",
+  "generated_at": "2026-12-26T06:55:28Z",
   "metrics": {
     "E:\\Android Project\\FloatingFlavors\\ai-backend\\app\\__init__.py": {
       "CONFIDENCE.HIGH": 0,
@@ -37,7 +37,7 @@
       "SEVERITY.LOW": 10,
       "SEVERITY.MEDIUM": 2,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 1055,
+      "loc": 1062,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -63,7 +63,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 133,
+      "loc": 140,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -232,7 +232,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 256,
+      "loc": 262,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -258,14 +258,14 @@
       "SEVERITY.LOW": 10,
       "SEVERITY.MEDIUM": 2,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 2007,
+      "loc": 2027,
       "nosec": 0,
       "skipped_tests": 0
     }
   },
   "results": [
     {
-      "code": "100                 if \"sorry\" in (self.reply or \"\").lower() or \"couldn't find\" in (self.reply or \"\").lower():\n101                     self.confidence = round(random.uniform(0.85, 0.90), 2)\n102                 else:\n",
+      "code": "101                 if \"sorry\" in (self.reply or \"\").lower() or \"couldn't find\" in (self.reply or \"\").lower():\n102                     self.confidence = round(random.uniform(0.85, 0.90), 2)\n103                 else:\n",
       "col_offset": 44,
       "end_col_offset": 70,
       "filename": "E:\\Android Project\\FloatingFlavors\\ai-backend\\app\\api\\chat.py",
@@ -276,16 +276,16 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
-      "line_number": 101,
+      "line_number": 102,
       "line_range": [
-        101
+        102
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random",
       "test_id": "B311",
       "test_name": "blacklist"
     },
     {
-      "code": "102                 else:\n103                     self.confidence = round(random.uniform(0.92, 0.98), 2)\n104             elif self.type == \"food_carousel\":\n",
+      "code": "103                 else:\n104                     self.confidence = round(random.uniform(0.92, 0.98), 2)\n105             elif self.type == \"food_carousel\":\n",
       "col_offset": 44,
       "end_col_offset": 70,
       "filename": "E:\\Android Project\\FloatingFlavors\\ai-backend\\app\\api\\chat.py",
@@ -296,16 +296,16 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
-      "line_number": 103,
+      "line_number": 104,
       "line_range": [
-        103
+        104
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random",
       "test_id": "B311",
       "test_name": "blacklist"
     },
     {
-      "code": "104             elif self.type == \"food_carousel\":\n105                 self.confidence = round(random.uniform(0.94, 0.99), 2)\n106             elif self.type == \"order_tracking\":\n",
+      "code": "105             elif self.type == \"food_carousel\":\n106                 self.confidence = round(random.uniform(0.94, 0.99), 2)\n107             elif self.type == \"order_tracking\":\n",
       "col_offset": 40,
       "end_col_offset": 66,
       "filename": "E:\\Android Project\\FloatingFlavors\\ai-backend\\app\\api\\chat.py",
@@ -316,16 +316,16 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
-      "line_number": 105,
+      "line_number": 106,
       "line_range": [
-        105
+        106
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random",
       "test_id": "B311",
       "test_name": "blacklist"
     },
     {
-      "code": "106             elif self.type == \"order_tracking\":\n107                 self.confidence = round(random.uniform(0.96, 0.99), 2)\n108             elif self.type == \"support\":\n",
+      "code": "107             elif self.type == \"order_tracking\":\n108                 self.confidence = round(random.uniform(0.96, 0.99), 2)\n109             elif self.type == \"support\":\n",
       "col_offset": 40,
       "end_col_offset": 66,
       "filename": "E:\\Android Project\\FloatingFlavors\\ai-backend\\app\\api\\chat.py",
@@ -336,18 +336,18 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
-      "line_number": 107,
+      "line_number": 108,
       "line_range": [
-        107
+        108
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random",
       "test_id": "B311",
       "test_name": "blacklist"
     },
     {
-      "code": "374                             del user_states[user_id]\n375                             return ChatResponse(type=\"booking_progress\", reply=f\"Event booked successfully! Booking ID: {booking_id}. Now you can select menu items: 1. Reply here with 'add [item] to booking {booking_id}' or 2. Visit: http://localhost:3000/menu?booking_id={booking_id} to select from menu list.\")\n376                         except Exception as e:\n",
+      "code": "381                             frontend_base = os.getenv(\"FRONTEND_BASE_URL\", \"http://localhost:5173\").rstrip(\"/\")\n382                             return ChatResponse(type=\"booking_progress\", reply=f\"Event booked successfully! Booking ID: {booking_id}. Now you can select menu items: 1. Reply here with 'add [item] to booking {booking_id}' or 2. Visit: {frontend_base}/menu?booking_id={booking_id} to select from menu list.\")\n383                         except Exception as e:\n",
       "col_offset": 79,
-      "end_col_offset": 311,
+      "end_col_offset": 305,
       "filename": "E:\\Android Project\\FloatingFlavors\\ai-backend\\app\\api\\chat.py",
       "issue_confidence": "LOW",
       "issue_cwe": {
@@ -356,18 +356,18 @@
       },
       "issue_severity": "MEDIUM",
       "issue_text": "Possible SQL injection vector through string-based query construction.",
-      "line_number": 375,
+      "line_number": 382,
       "line_range": [
-        375
+        382
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html",
       "test_id": "B608",
       "test_name": "hardcoded_sql_expressions"
     },
     {
-      "code": "407                             del user_states[user_id]\n408                             return ChatResponse(type=\"booking_progress\", reply=f\"Corporate booking submitted! Booking ID: {booking_id}. Now you can select menu items: 1. Reply here with 'add [item] to booking {booking_id}' or 2. Visit: http://localhost:3000/menu?booking_id={booking_id} to select from menu list.\")\n409                         except Exception as e:\n",
+      "code": "415                             frontend_base = os.getenv(\"FRONTEND_BASE_URL\", \"http://localhost:5173\").rstrip(\"/\")\n416                             return ChatResponse(type=\"booking_progress\", reply=f\"Corporate booking submitted! Booking ID: {booking_id}. Now you can select menu items: 1. Reply here with 'add [item] to booking {booking_id}' or 2. Visit: {frontend_base}/menu?booking_id={booking_id} to select from menu list.\")\n417                         except Exception as e:\n",
       "col_offset": 79,
-      "end_col_offset": 313,
+      "end_col_offset": 307,
       "filename": "E:\\Android Project\\FloatingFlavors\\ai-backend\\app\\api\\chat.py",
       "issue_confidence": "LOW",
       "issue_cwe": {
@@ -376,16 +376,16 @@
       },
       "issue_severity": "MEDIUM",
       "issue_text": "Possible SQL injection vector through string-based query construction.",
-      "line_number": 408,
+      "line_number": 416,
       "line_range": [
-        408
+        416
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html",
       "test_id": "B608",
       "test_name": "hardcoded_sql_expressions"
     },
     {
-      "code": "700                 all_items.extend(items)\n701             except:\n702                 pass\n703         \n",
+      "code": "708                 all_items.extend(items)\n709             except:\n710                 pass\n711         \n",
       "col_offset": 12,
       "end_col_offset": 20,
       "filename": "E:\\Android Project\\FloatingFlavors\\ai-backend\\app\\api\\chat.py",
@@ -396,17 +396,17 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Try, Except, Pass detected.",
-      "line_number": 701,
+      "line_number": 709,
       "line_range": [
-        701,
-        702
+        709,
+        710
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html",
       "test_id": "B110",
       "test_name": "try_except_pass"
     },
     {
-      "code": "789                          recommendation_text = f\"Pairs well with {recommended_item['name']}!\"\n790                 except Exception as e:\n791                     pass\n792 \n",
+      "code": "797                          recommendation_text = f\"Pairs well with {recommended_item['name']}!\"\n798                 except Exception as e:\n799                     pass\n800 \n",
       "col_offset": 16,
       "end_col_offset": 24,
       "filename": "E:\\Android Project\\FloatingFlavors\\ai-backend\\app\\api\\chat.py",
@@ -417,17 +417,17 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Try, Except, Pass detected.",
-      "line_number": 790,
+      "line_number": 798,
       "line_range": [
-        790,
-        791
+        798,
+        799
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html",
       "test_id": "B110",
       "test_name": "try_except_pass"
     },
     {
-      "code": "893                      if orders: last_oid = orders[0]['id']\n894                  except: pass\n895              \n",
+      "code": "901                      if orders: last_oid = orders[0]['id']\n902                  except: pass\n903              \n",
       "col_offset": 17,
       "end_col_offset": 29,
       "filename": "E:\\Android Project\\FloatingFlavors\\ai-backend\\app\\api\\chat.py",
@@ -438,16 +438,16 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Try, Except, Pass detected.",
-      "line_number": 894,
+      "line_number": 902,
       "line_range": [
-        894
+        902
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html",
       "test_id": "B110",
       "test_name": "try_except_pass"
     },
     {
-      "code": "919                         )\n920                  except: pass\n921 \n",
+      "code": "927                         )\n928                  except: pass\n929 \n",
       "col_offset": 17,
       "end_col_offset": 29,
       "filename": "E:\\Android Project\\FloatingFlavors\\ai-backend\\app\\api\\chat.py",
@@ -458,16 +458,16 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Try, Except, Pass detected.",
-      "line_number": 920,
+      "line_number": 928,
       "line_range": [
-        920
+        928
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html",
       "test_id": "B110",
       "test_name": "try_except_pass"
     },
     {
-      "code": "952                     )\n953             except:\n954                 pass\n955         \n",
+      "code": "960                     )\n961             except:\n962                 pass\n963         \n",
       "col_offset": 12,
       "end_col_offset": 20,
       "filename": "E:\\Android Project\\FloatingFlavors\\ai-backend\\app\\api\\chat.py",
@@ -478,17 +478,17 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Try, Except, Pass detected.",
-      "line_number": 953,
+      "line_number": 961,
       "line_range": [
-        953,
-        954
+        961,
+        962
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html",
       "test_id": "B110",
       "test_name": "try_except_pass"
     },
     {
-      "code": "1163                     )\n1164          except: pass\n1165          \n",
+      "code": "1171                     )\n1172          except: pass\n1173          \n",
       "col_offset": 9,
       "end_col_offset": 21,
       "filename": "E:\\Android Project\\FloatingFlavors\\ai-backend\\app\\api\\chat.py",
@@ -499,9 +499,9 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Try, Except, Pass detected.",
-      "line_number": 1164,
+      "line_number": 1172,
       "line_range": [
-        1164
+        1172
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html",
       "test_id": "B110",

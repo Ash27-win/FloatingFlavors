@@ -1,8 +1,17 @@
 <?php
-require_once "config.php";
+require_once __DIR__ . "/middleware.php";
 header("Content-Type: application/json");
 
-$user_id = $_GET['user_id'] ?? 0;
+$authUserId = (int) ($GLOBALS['AUTH_USER_ID'] ?? 0);
+$user_id = isset($_GET['user_id']) ? (int) $_GET['user_id'] : $authUserId;
+if (($GLOBALS['AUTH_ROLE'] ?? '') === 'User') {
+    if ($user_id > 0 && $user_id !== $authUserId) {
+        http_response_code(403);
+        echo json_encode(["success" => false, "message" => "Forbidden"]);
+        exit;
+    }
+    $user_id = $authUserId;
+}
 
 if ($user_id <= 0) {
     echo json_encode([

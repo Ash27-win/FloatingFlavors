@@ -1,25 +1,49 @@
 <?php
-// ADMIN SHOULD SEE BOOKINGS
-require_once __DIR__ . '/config.php';
+// ADMIN SEES ALL BOOKINGS; USERS SEE ONLY THEIR OWN BOOKINGS
+require_once __DIR__ . '/middleware.php';
+requireRole(['Admin', 'User']);
 require_once __DIR__ . '/order_payment_helpers.php';
 
 try {
-    $stmt = $pdo->prepare('
-        SELECT
-            booking_id AS id,
-            booking_id,
-            user_id,
-            booking_type,
-            event_name,
-            company_name,
-            people_count,
-            employee_count,
-            status,
-            created_at
-        FROM event_bookings
-        ORDER BY booking_id DESC
-    ');
-    $stmt->execute();
+    $authRole = (string) ($GLOBALS['AUTH_ROLE'] ?? '');
+    $authUserId = (int) ($GLOBALS['AUTH_USER_ID'] ?? 0);
+
+    if ($authRole === 'User') {
+        $stmt = $pdo->prepare('
+            SELECT
+                booking_id AS id,
+                booking_id,
+                user_id,
+                booking_type,
+                event_name,
+                company_name,
+                people_count,
+                employee_count,
+                status,
+                created_at
+            FROM event_bookings
+            WHERE user_id = :uid
+            ORDER BY booking_id DESC
+        ');
+        $stmt->execute([':uid' => $authUserId]);
+    } else {
+        $stmt = $pdo->prepare('
+            SELECT
+                booking_id AS id,
+                booking_id,
+                user_id,
+                booking_type,
+                event_name,
+                company_name,
+                people_count,
+                employee_count,
+                status,
+                created_at
+            FROM event_bookings
+            ORDER BY booking_id DESC
+        ');
+        $stmt->execute();
+    }
     $bookings = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     foreach ($bookings as &$b) {

@@ -1,5 +1,5 @@
 <?php
-require_once "config.php";
+require_once __DIR__ . "/middleware.php";
 header("Content-Type: application/json");
 
 /* ================= INPUT ================= */
@@ -37,7 +37,8 @@ $url = "https://graphhopper.com/api/1/route"
     . "&instructions=true"
     . "&key=" . GRAPHHOPPER_API_KEY;
 
-$resp = file_get_contents($url);
+$ctx = stream_context_create(['http' => ['timeout' => 5]]);
+$resp = @file_get_contents($url, false, $ctx);
 if ($resp === false) {
     echo json_encode([
         "success" => false,

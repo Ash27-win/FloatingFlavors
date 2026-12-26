@@ -1,9 +1,13 @@
 <?php
-require_once "config.php";
+require_once __DIR__ . "/middleware.php";
+requireRole(['Delivery', 'Admin']);
 header("Content-Type: application/json");
 
 $orderId = $_POST['order_id'] ?? null;
 $deliveryId = $_POST['delivery_partner_id'] ?? null;
+if (($GLOBALS['AUTH_ROLE'] ?? '') === 'Delivery') {
+    $deliveryId = (int) ($GLOBALS['AUTH_USER_ID'] ?? 0);
+}
 
 if (!$orderId || !$deliveryId) {
     echo json_encode(["success"=>false,"message"=>"Missing params"]);

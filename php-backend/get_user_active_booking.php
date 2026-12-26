@@ -1,8 +1,11 @@
 <?php
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/middleware.php';
 require_once __DIR__ . '/order_payment_helpers.php';
 
 $userId = $_GET['user_id'] ?? null;
+if (($GLOBALS['AUTH_ROLE'] ?? '') === 'User') {
+    $userId = (string) ((int) ($GLOBALS['AUTH_USER_ID'] ?? 0));
+}
 
 if (!$userId || !ctype_digit((string) $userId)) {
     echo json_encode([

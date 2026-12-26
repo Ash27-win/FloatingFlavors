@@ -20,6 +20,17 @@ try {
         throw new Exception("No valid image file uploaded");
     }
 
+    if ($_FILES[$fileKey]['size'] > 5 * 1024 * 1024) {
+        throw new Exception("Image exceeds 5MB limit");
+    }
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $mime = finfo_file($finfo, $_FILES[$fileKey]['tmp_name']);
+    finfo_close($finfo);
+    $mimeMap = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+    if (!isset($mimeMap[$mime])) {
+        throw new Exception("Invalid image format. Only JPG, PNG, WEBP allowed");
+    }
+
     // 3. Prep Directory
     $uploadDir = 'uploads/vehicles/';
     if (!is_dir($uploadDir)) {
@@ -36,8 +47,7 @@ try {
     }
 
     // 5. Save New Image
-    $fileExt = strtolower(pathinfo($_FILES[$fileKey]['name'], PATHINFO_EXTENSION));
-    if (empty($fileExt)) $fileExt = 'jpg';
+    $fileExt = $mimeMap[$mime];
     
     $fileName = "vehicle_" . $user_id . "_" . time() . "." . $fileExt;
     $targetPath = $uploadDir . $fileName;

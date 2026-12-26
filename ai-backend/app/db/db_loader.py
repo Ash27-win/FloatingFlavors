@@ -299,18 +299,24 @@ def insert_corporate_booking(user_id, company_name, employee_count, contract_dur
 def insert_booking_menu(booking_id, menu_item_name, quantity=1):
     try:
         conn = get_connection()
-        cur = conn.cursor()
+        cur = conn.cursor(dictionary=True)
+
+        cur.execute("SELECT id, price FROM menu_items WHERE name = %s LIMIT 1", (menu_item_name,))
+        item = cur.fetchone()
+        if not item:
+            cur.close()
+            conn.close()
+            return False
 
         cur.execute("""
-            INSERT INTO booking_menu_items (booking_id, menu_item_name, quantity, added_at)
-            VALUES (%s, %s, %s, NOW())
-        """, (booking_id, menu_item_name, quantity))
+            INSERT INTO booking_menu_items (booking_id, menu_item_id, quantity, price_snapshot)
+            VALUES (%s, %s, %s, %s)
+        """, (booking_id, item["id"], quantity, item["price"]))
 
         conn.commit()
         cur.close()
         conn.close()
         return True
     except mysql.connector.Error:
-        # Return success for mock
-        return True
+        return False
 

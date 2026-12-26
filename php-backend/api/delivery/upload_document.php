@@ -26,6 +26,27 @@ try {
         exit;
     }
 
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $mime = finfo_file($finfo, $_FILES['document_file']['tmp_name']);
+    finfo_close($finfo);
+    $mimeToExt = [
+        'application/pdf' => 'pdf',
+        'image/jpeg' => 'jpg',
+        'image/png' => 'png',
+        'image/webp' => 'webp',
+    ];
+    if (!isset($mimeToExt[$mime])) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'message' => 'Invalid file format. Only PDF, JPG, PNG, WEBP allowed.']);
+        exit;
+    }
+    if ($_FILES['document_file']['size'] > 10 * 1024 * 1024) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'message' => 'File exceeds 10MB limit.']);
+        exit;
+    }
+    $fileExt = $mimeToExt[$mime];
+
     // 3. Prep Directory
     $uploadDir = "../../uploads/documents/";
     if (!is_dir($uploadDir)) {
@@ -45,8 +66,6 @@ try {
     }
 
     // 5. Generate Unique Filename
-    $fileExt = strtolower(pathinfo($_FILES['document_file']['name'], PATHINFO_EXTENSION));
-    if (empty($fileExt)) $fileExt = 'jpg';
     $fileName = strtolower($document_type) . '_' . $user_id . '_' . time() . '.' . $fileExt;
     $targetPath = $uploadDir . $fileName;
 

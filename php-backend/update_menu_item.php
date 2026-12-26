@@ -2,7 +2,8 @@
 // update_menu_item.php (PDO version)
 // Supports multipart/form-data (with optional image upload) and application/json
 
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/middleware.php';
+requireRole(['Admin']);
 require_once __DIR__ . '/menu_helpers.php';
 
 function logUpdateMenuDebug(string $stage, array $context = []): void {
@@ -85,7 +86,7 @@ if ($category !== null) {
 
 $explicitAvailable = null;
 if ($rawAvailable !== null && $rawAvailable !== '') {
-    $parsedAvail = menuParseBoolFlag($input['is_available']);
+    $parsedAvail = menuParseBoolFlag($rawAvailable);
     if ($parsedAvail === null) {
         menuJsonResponse(['success' => false, 'message' => 'Invalid is_available value'], 400);
     }

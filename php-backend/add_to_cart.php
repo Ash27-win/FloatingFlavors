@@ -1,9 +1,12 @@
 <?php
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/middleware.php';
 require_once __DIR__ . '/menu_helpers.php';
 
 $input = menuGetRequestInput();
 $user_id = isset($input['user_id']) ? (int) $input['user_id'] : 0;
+if (($GLOBALS['AUTH_ROLE'] ?? '') === 'User') {
+    $user_id = (int) ($GLOBALS['AUTH_USER_ID'] ?? 0);
+}
 $menu_item_id = isset($input['menu_item_id']) ? (int) $input['menu_item_id'] : 0;
 
 if ($user_id <= 0 || $menu_item_id <= 0) {

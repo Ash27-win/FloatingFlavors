@@ -1,8 +1,9 @@
 <?php
-require_once "config.php";
+require_once __DIR__ . "/middleware.php";
+requireRole(['Delivery', 'Admin']);
 header("Content-Type: application/json");
 // Enable error logging
-ini_set('display_errors', 1);
+ini_set('display_errors', 0);
 error_reporting(E_ALL);
 // Get POST data
 $order_id = $_POST['order_id'] ?? null;

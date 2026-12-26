@@ -31,10 +31,11 @@ try {
         exit;
     }
 
-    // 2. Identify File Key (Android uses 'file')
+    // 2. Identify File Key (Android uses 'file'; React uses 'document_file'; generic uses 'document')
     $fileKey = null;
     if (isset($_FILES['file'])) $fileKey = 'file';
     else if (isset($_FILES['document'])) $fileKey = 'document';
+    else if (isset($_FILES['document_file'])) $fileKey = 'document_file';
 
     if (!$fileKey || $_FILES[$fileKey]['error'] !== UPLOAD_ERR_OK) {
         echo json_encode(['success' => false, 'message' => 'No file uploaded or upload error']);
@@ -90,14 +91,13 @@ try {
         mkdir($uploadDir, 0755, true);
     }
 
-    $fileExt = strtolower(pathinfo($_FILES[$fileKey]['name'], PATHINFO_EXTENSION));
-    if (empty($fileExt)) {
-        // Fallback extension based on common types if missing
-        $mime = $_FILES[$fileKey]['type'];
-        if (strpos($mime, 'pdf') !== false) $fileExt = 'pdf';
-        else if (strpos($mime, 'png') !== false) $fileExt = 'png';
-        else $fileExt = 'jpg';
-    }
+    $mimeToExt = [
+        'application/pdf' => 'pdf',
+        'image/jpeg' => 'jpg',
+        'image/png' => 'png',
+        'image/webp' => 'webp',
+    ];
+    $fileExt = $mimeToExt[$mime] ?? 'bin';
 
     $fileName = $document_type . '_' . time() . '.' . $fileExt;
     $targetPath = $uploadDir . $fileName;

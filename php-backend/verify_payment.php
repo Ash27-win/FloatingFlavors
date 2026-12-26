@@ -1,5 +1,5 @@
 <?php
-require_once "config.php";
+require_once __DIR__ . "/middleware.php";
 header("Content-Type: application/json");
 
 // Read POST inputs
@@ -22,6 +22,12 @@ try {
 
     if (!$transaction) {
         throw new Exception("Transaction not found for reference: $reference_id");
+    }
+
+    if (($GLOBALS['AUTH_ROLE'] ?? '') === 'User' && (int) $transaction['user_id'] !== (int) ($GLOBALS['AUTH_USER_ID'] ?? 0)) {
+        http_response_code(403);
+        echo json_encode(["success" => false, "message" => "Forbidden: transaction does not belong to user."]);
+        exit;
     }
 
     if ($transaction['payment_status'] !== 'PENDING') {

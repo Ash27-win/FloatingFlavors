@@ -1,5 +1,5 @@
 <?php
-require_once "config.php";
+require_once __DIR__ . "/middleware.php";
 
 $data = json_decode(file_get_contents("php://input"), true);
 
@@ -17,6 +17,16 @@ if (
 }
 
 $bookingId = (int)$data['booking_id'];
+if (($GLOBALS['AUTH_ROLE'] ?? '') === 'User') {
+    $ownStmt = $pdo->prepare("SELECT user_id FROM event_bookings WHERE booking_id = ?");
+    $ownStmt->execute([$bookingId]);
+    $ownerId = $ownStmt->fetchColumn();
+    if ($ownerId === false || (int)$ownerId !== (int)($GLOBALS['AUTH_USER_ID'] ?? 0)) {
+        http_response_code(403);
+        echo json_encode(["status" => false, "message" => "Forbidden"]);
+        exit;
+    }
+}
 $items = $data['items'];
 
 try {

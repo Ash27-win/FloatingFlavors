@@ -1,5 +1,5 @@
 <?php
-require_once "config.php";
+require_once __DIR__ . "/middleware.php";
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -15,6 +15,17 @@ $items = $input['items'] ?? [];
 if ($bookingId <= 0 || empty($items)) {
     echo json_encode(["success"=>false,"message"=>"Invalid input"]);
     exit;
+}
+
+if (($GLOBALS['AUTH_ROLE'] ?? '') === 'User') {
+    $ownStmt = $pdo->prepare("SELECT user_id FROM event_bookings WHERE booking_id = ?");
+    $ownStmt->execute([$bookingId]);
+    $ownerId = $ownStmt->fetchColumn();
+    if ($ownerId === false || (int)$ownerId !== (int)($GLOBALS['AUTH_USER_ID'] ?? 0)) {
+        http_response_code(403);
+        echo json_encode(["success" => false, "message" => "Forbidden"]);
+        exit;
+    }
 }
 
 $pdo->beginTransaction();

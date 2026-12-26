@@ -1,9 +1,12 @@
 <?php
-require "config.php";
+require_once __DIR__ . "/middleware.php";
 
 /* ---------------- INPUT ---------------- */
-$user_id    = $_POST['user_id'];
-$address_id = $_POST['address_id'];
+$user_id    = $_POST['user_id'] ?? null;
+if (($GLOBALS['AUTH_ROLE'] ?? '') === 'User') {
+    $user_id = (int) ($GLOBALS['AUTH_USER_ID'] ?? 0);
+}
+$address_id = $_POST['address_id'] ?? null;
 
 /* ---------------- GEOCODE FUNCTION ---------------- */
 function geocodeAddress($address) {

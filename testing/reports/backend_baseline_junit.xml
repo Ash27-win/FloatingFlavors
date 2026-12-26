@@ -1,0 +1,780 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="23" skipped="0" tests="29" time="113.960" timestamp="2026-12-26T11:40:05.765447+05:30" hostname="Ashwin"><testcase classname="backend.tests.test_php_auth_and_rbac" name="test_login_all_roles_and_invalid_cases" time="3.043" /><testcase classname="backend.tests.test_php_auth_and_rbac" name="test_registration_security_and_validation" time="0.277" /><testcase classname="backend.tests.test_php_auth_and_rbac" name="test_jwt_validation_missing_tampered_expired" time="1.620"><failure message="AssertionError: JWT error leaked: {'success': False, 'message': 'Invalid token', 'error': 'Signature verification failed'}&#10;assert 'error' not in {'error': 'Signature verification failed', 'message': 'Invalid token', 'success': False}&#10; +  where {'error': 'Signature verification failed', 'message': 'Invalid token', 'success': False} = json()&#10; +    where json = &lt;Response [401]&gt;.json">testing\backend\tests\test_php_auth_and_rbac.py:124: in test_jwt_validation_missing_tampered_expired
+    assert "error" not in r.json(), f"JWT error leaked: {r.json()}"
+E   AssertionError: JWT error leaked: {'success': False, 'message': 'Invalid token', 'error': 'Signature verification failed'}
+E   assert 'error' not in {'error': 'Signature verification failed', 'message': 'Invalid token', 'success': False}
+E    +  where {'error': 'Signature verification failed', 'message': 'Invalid token', 'success': False} = json()
+E    +    where json = &lt;Response [401]&gt;.json</failure></testcase><testcase classname="backend.tests.test_php_auth_and_rbac" name="test_sensitive_endpoints_require_auth[POST-add_menu_item.php-payload0]" time="0.027"><failure message="AssertionError: add_menu_item.php allowed unauthenticated POST: HTTP 200 {&quot;success&quot;:true,&quot;message&quot;:&quot;Menu item added&quot;,&quot;id&quot;:4,&quot;image_url&quot;:&quot;&quot;,&quot;image_relative&quot;:&quot;&quot;,&quot;image_full&quot;:&quot;&quot;,&quot;stock&quot;:50,&quot;is_available&quot;:1}&#10;assert 200 in (401, 403)&#10; +  where 200 = &lt;Response [200]&gt;.status_code">testing\backend\tests\test_php_auth_and_rbac.py:171: in test_sensitive_endpoints_require_auth
+    assert r.status_code in (401, 403), f"{endpoint} allowed unauthenticated {method}: HTTP {r.status_code} {r.text[:200]}"
+E   AssertionError: add_menu_item.php allowed unauthenticated POST: HTTP 200 {"success":true,"message":"Menu item added","id":4,"image_url":"","image_relative":"","image_full":"","stock":50,"is_available":1}
+E   assert 200 in (401, 403)
+E    +  where 200 = &lt;Response [200]&gt;.status_code</failure></testcase><testcase classname="backend.tests.test_php_auth_and_rbac" name="test_sensitive_endpoints_require_auth[POST-delete_menu_item.php-payload1]" time="0.009"><failure message="AssertionError: delete_menu_item.php allowed unauthenticated POST: HTTP 404 {&quot;success&quot;:false,&quot;message&quot;:&quot;Item not found&quot;}&#10;assert 404 in (401, 403)&#10; +  where 404 = &lt;Response [404]&gt;.status_code">testing\backend\tests\test_php_auth_and_rbac.py:171: in test_sensitive_endpoints_require_auth
+    assert r.status_code in (401, 403), f"{endpoint} allowed unauthenticated {method}: HTTP {r.status_code} {r.text[:200]}"
+E   AssertionError: delete_menu_item.php allowed unauthenticated POST: HTTP 404 {"success":false,"message":"Item not found"}
+E   assert 404 in (401, 403)
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="backend.tests.test_php_auth_and_rbac" name="test_sensitive_endpoints_require_auth[POST-update_menu_item.php-payload2]" time="0.038"><failure message="AssertionError: update_menu_item.php allowed unauthenticated POST: HTTP 200 {&quot;success&quot;:true,&quot;message&quot;:&quot;Item updated successfully&quot;,&quot;id&quot;:1,&quot;image_url&quot;:&quot;uploads\/menu\/biryani.jpg&quot;,&quot;image_full&quot;:&quot;http:\/\/127.0.0.1:8085\/uploads\/menu\/biryani.jpg&quot;,&quot;stock&quot;:20,&quot;is_available&quot;:1}&#10;assert 200 in (401, 403)&#10; +  where 200 = &lt;Response [200]&gt;.status_code">testing\backend\tests\test_php_auth_and_rbac.py:171: in test_sensitive_endpoints_require_auth
+    assert r.status_code in (401, 403), f"{endpoint} allowed unauthenticated {method}: HTTP {r.status_code} {r.text[:200]}"
+E   AssertionError: update_menu_item.php allowed unauthenticated POST: HTTP 200 {"success":true,"message":"Item updated successfully","id":1,"image_url":"uploads\/menu\/biryani.jpg","image_full":"http:\/\/127.0.0.1:8085\/uploads\/menu\/biryani.jpg","stock":20,"is_available":1}
+E   assert 200 in (401, 403)
+E    +  where 200 = &lt;Response [200]&gt;.status_code</failure></testcase><testcase classname="backend.tests.test_php_auth_and_rbac" name="test_sensitive_endpoints_require_auth[POST-update_menu_availability.php-payload3]" time="0.021"><failure message="AssertionError: update_menu_availability.php allowed unauthenticated POST: HTTP 200 {&quot;success&quot;:true,&quot;message&quot;:&quot;Availability updated&quot;,&quot;id&quot;:1,&quot;is_available&quot;:0}&#10;assert 200 in (401, 403)&#10; +  where 200 = &lt;Response [200]&gt;.status_code">testing\backend\tests\test_php_auth_and_rbac.py:171: in test_sensitive_endpoints_require_auth
+    assert r.status_code in (401, 403), f"{endpoint} allowed unauthenticated {method}: HTTP {r.status_code} {r.text[:200]}"
+E   AssertionError: update_menu_availability.php allowed unauthenticated POST: HTTP 200 {"success":true,"message":"Availability updated","id":1,"is_available":0}
+E   assert 200 in (401, 403)
+E    +  where 200 = &lt;Response [200]&gt;.status_code</failure></testcase><testcase classname="backend.tests.test_php_auth_and_rbac" name="test_sensitive_endpoints_require_auth[POST-update_order_status.php-payload4]" time="5.061"><failure message="requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out.">C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\response.py:754: in _error_catcher
+    yield
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\response.py:879: in _raw_read
+    data = self._fp_read(amt, read1=read1) if not fp_closed else b""
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\response.py:862: in _fp_read
+    return self._fp.read(amt) if amt is not None else self._fp.read()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:473: in read
+    s = self.fp.read(amt)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\socket.py:706: in readinto
+    return self._sock.recv_into(b)
+E   TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\models.py:820: in generate
+    yield from self.raw.stream(chunk_size, decode_content=True)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\response.py:1066: in stream
+    data = self.read(amt=amt, decode_content=decode_content)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\response.py:955: in read
+    data = self._raw_read(amt)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\response.py:878: in _raw_read
+    with self._error_catcher():
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\contextlib.py:158: in __exit__
+    self.gen.throw(typ, value, traceback)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\response.py:759: in _error_catcher
+    raise ReadTimeoutError(self._pool, None, "Read timed out.") from e  # type: ignore[arg-type]
+E   urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out.
+
+During handling of the above exception, another exception occurred:
+testing\backend\tests\test_php_auth_and_rbac.py:168: in test_sensitive_endpoints_require_auth
+    r = requests.post(url, data=payload, timeout=5)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:115: in post
+    return request("post", url, data=data, json=json, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:746: in send
+    r.content
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\models.py:902: in content
+    self._content = b"".join(self.iter_content(CONTENT_CHUNK_SIZE)) or b""
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\models.py:826: in generate
+    raise ConnectionError(e)
+E   requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out.</failure></testcase><testcase classname="backend.tests.test_php_auth_and_rbac" name="test_sensitive_endpoints_require_auth[POST-delivery_accept_order.php-payload5]" time="5.009"><failure message="requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)">C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:534: in _make_request
+    response = conn.getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py:516: in getresponse
+    httplib_response = super().getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1395: in getresponse
+    response.begin()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:325: in begin
+    version, status, reason = self._read_status()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:286: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\socket.py:706: in readinto
+    return self._sock.recv_into(b)
+E   TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:644: in send
+    resp = conn.urlopen(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\retry.py:474: in increment
+    raise reraise(type(error), error, _stacktrace)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:536: in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:367: in _raise_timeout
+    raise ReadTimeoutError(
+E   urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)
+
+During handling of the above exception, another exception occurred:
+testing\backend\tests\test_php_auth_and_rbac.py:168: in test_sensitive_endpoints_require_auth
+    r = requests.post(url, data=payload, timeout=5)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:115: in post
+    return request("post", url, data=data, json=json, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:690: in send
+    raise ReadTimeout(e, request=request)
+E   requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)</failure></testcase><testcase classname="backend.tests.test_php_auth_and_rbac" name="test_sensitive_endpoints_require_auth[POST-update_booking_status.php-payload6]" time="5.004"><failure message="requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)">C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:534: in _make_request
+    response = conn.getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py:516: in getresponse
+    httplib_response = super().getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1395: in getresponse
+    response.begin()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:325: in begin
+    version, status, reason = self._read_status()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:286: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\socket.py:706: in readinto
+    return self._sock.recv_into(b)
+E   TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:644: in send
+    resp = conn.urlopen(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\retry.py:474: in increment
+    raise reraise(type(error), error, _stacktrace)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:536: in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:367: in _raise_timeout
+    raise ReadTimeoutError(
+E   urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)
+
+During handling of the above exception, another exception occurred:
+testing\backend\tests\test_php_auth_and_rbac.py:168: in test_sensitive_endpoints_require_auth
+    r = requests.post(url, data=payload, timeout=5)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:115: in post
+    return request("post", url, data=data, json=json, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:690: in send
+    raise ReadTimeout(e, request=request)
+E   requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)</failure></testcase><testcase classname="backend.tests.test_php_auth_and_rbac" name="test_sensitive_endpoints_require_auth[POST-mark_booking_paid.php-payload7]" time="5.011"><failure message="requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)">C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:534: in _make_request
+    response = conn.getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py:516: in getresponse
+    httplib_response = super().getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1395: in getresponse
+    response.begin()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:325: in begin
+    version, status, reason = self._read_status()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:286: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\socket.py:706: in readinto
+    return self._sock.recv_into(b)
+E   TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:644: in send
+    resp = conn.urlopen(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\retry.py:474: in increment
+    raise reraise(type(error), error, _stacktrace)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:536: in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:367: in _raise_timeout
+    raise ReadTimeoutError(
+E   urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)
+
+During handling of the above exception, another exception occurred:
+testing\backend\tests\test_php_auth_and_rbac.py:168: in test_sensitive_endpoints_require_auth
+    r = requests.post(url, data=payload, timeout=5)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:115: in post
+    return request("post", url, data=data, json=json, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:690: in send
+    raise ReadTimeout(e, request=request)
+E   requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)</failure></testcase><testcase classname="backend.tests.test_php_auth_and_rbac" name="test_sensitive_endpoints_require_auth[POST-update_admin_profile.php-payload8]" time="5.014"><failure message="requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)">C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:534: in _make_request
+    response = conn.getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py:516: in getresponse
+    httplib_response = super().getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1395: in getresponse
+    response.begin()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:325: in begin
+    version, status, reason = self._read_status()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:286: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\socket.py:706: in readinto
+    return self._sock.recv_into(b)
+E   TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:644: in send
+    resp = conn.urlopen(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\retry.py:474: in increment
+    raise reraise(type(error), error, _stacktrace)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:536: in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:367: in _raise_timeout
+    raise ReadTimeoutError(
+E   urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)
+
+During handling of the above exception, another exception occurred:
+testing\backend\tests\test_php_auth_and_rbac.py:168: in test_sensitive_endpoints_require_auth
+    r = requests.post(url, data=payload, timeout=5)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:115: in post
+    return request("post", url, data=data, json=json, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:690: in send
+    raise ReadTimeout(e, request=request)
+E   requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)</failure></testcase><testcase classname="backend.tests.test_php_auth_and_rbac" name="test_sensitive_endpoints_require_auth[POST-update_admin_prefs.php-payload9]" time="5.017"><failure message="requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)">C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:534: in _make_request
+    response = conn.getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py:516: in getresponse
+    httplib_response = super().getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1395: in getresponse
+    response.begin()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:325: in begin
+    version, status, reason = self._read_status()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:286: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\socket.py:706: in readinto
+    return self._sock.recv_into(b)
+E   TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:644: in send
+    resp = conn.urlopen(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\retry.py:474: in increment
+    raise reraise(type(error), error, _stacktrace)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:536: in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:367: in _raise_timeout
+    raise ReadTimeoutError(
+E   urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)
+
+During handling of the above exception, another exception occurred:
+testing\backend\tests\test_php_auth_and_rbac.py:168: in test_sensitive_endpoints_require_auth
+    r = requests.post(url, data=payload, timeout=5)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:115: in post
+    return request("post", url, data=data, json=json, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:690: in send
+    raise ReadTimeout(e, request=request)
+E   requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)</failure></testcase><testcase classname="backend.tests.test_php_auth_and_rbac" name="test_sensitive_endpoints_require_auth[POST-change_admin_password.php-payload10]" time="5.006"><failure message="requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)">C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:534: in _make_request
+    response = conn.getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py:516: in getresponse
+    httplib_response = super().getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1395: in getresponse
+    response.begin()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:325: in begin
+    version, status, reason = self._read_status()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:286: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\socket.py:706: in readinto
+    return self._sock.recv_into(b)
+E   TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:644: in send
+    resp = conn.urlopen(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\retry.py:474: in increment
+    raise reraise(type(error), error, _stacktrace)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:536: in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:367: in _raise_timeout
+    raise ReadTimeoutError(
+E   urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)
+
+During handling of the above exception, another exception occurred:
+testing\backend\tests\test_php_auth_and_rbac.py:168: in test_sensitive_endpoints_require_auth
+    r = requests.post(url, data=payload, timeout=5)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:115: in post
+    return request("post", url, data=data, json=json, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:690: in send
+    raise ReadTimeout(e, request=request)
+E   requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)</failure></testcase><testcase classname="backend.tests.test_php_auth_and_rbac" name="test_sensitive_endpoints_require_auth[POST-add_to_cart.php-payload11]" time="5.015"><failure message="requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)">C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:534: in _make_request
+    response = conn.getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py:516: in getresponse
+    httplib_response = super().getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1395: in getresponse
+    response.begin()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:325: in begin
+    version, status, reason = self._read_status()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:286: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\socket.py:706: in readinto
+    return self._sock.recv_into(b)
+E   TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:644: in send
+    resp = conn.urlopen(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\retry.py:474: in increment
+    raise reraise(type(error), error, _stacktrace)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:536: in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:367: in _raise_timeout
+    raise ReadTimeoutError(
+E   urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)
+
+During handling of the above exception, another exception occurred:
+testing\backend\tests\test_php_auth_and_rbac.py:168: in test_sensitive_endpoints_require_auth
+    r = requests.post(url, data=payload, timeout=5)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:115: in post
+    return request("post", url, data=data, json=json, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:690: in send
+    raise ReadTimeout(e, request=request)
+E   requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)</failure></testcase><testcase classname="backend.tests.test_php_auth_and_rbac" name="test_sensitive_endpoints_require_auth[GET-get_cart.php?user_id=2-None]" time="5.015"><failure message="requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)">C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:534: in _make_request
+    response = conn.getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py:516: in getresponse
+    httplib_response = super().getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1395: in getresponse
+    response.begin()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:325: in begin
+    version, status, reason = self._read_status()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:286: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\socket.py:706: in readinto
+    return self._sock.recv_into(b)
+E   TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:644: in send
+    resp = conn.urlopen(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\retry.py:474: in increment
+    raise reraise(type(error), error, _stacktrace)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:536: in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:367: in _raise_timeout
+    raise ReadTimeoutError(
+E   urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)
+
+During handling of the above exception, another exception occurred:
+testing\backend\tests\test_php_auth_and_rbac.py:170: in test_sensitive_endpoints_require_auth
+    r = requests.get(url, timeout=5)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:73: in get
+    return request("get", url, params=params, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:690: in send
+    raise ReadTimeout(e, request=request)
+E   requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)</failure></testcase><testcase classname="backend.tests.test_php_auth_and_rbac" name="test_sensitive_endpoints_require_auth[GET-get_admin_analytics.php?period=week-None]" time="5.010"><failure message="requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)">C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:534: in _make_request
+    response = conn.getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py:516: in getresponse
+    httplib_response = super().getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1395: in getresponse
+    response.begin()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:325: in begin
+    version, status, reason = self._read_status()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:286: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\socket.py:706: in readinto
+    return self._sock.recv_into(b)
+E   TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:644: in send
+    resp = conn.urlopen(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\retry.py:474: in increment
+    raise reraise(type(error), error, _stacktrace)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:536: in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:367: in _raise_timeout
+    raise ReadTimeoutError(
+E   urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)
+
+During handling of the above exception, another exception occurred:
+testing\backend\tests\test_php_auth_and_rbac.py:170: in test_sensitive_endpoints_require_auth
+    r = requests.get(url, timeout=5)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:73: in get
+    return request("get", url, params=params, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:690: in send
+    raise ReadTimeout(e, request=request)
+E   requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)</failure></testcase><testcase classname="backend.tests.test_php_auth_and_rbac" name="test_sensitive_endpoints_require_auth[GET-get_driver_earnings.php?delivery_partner_id=4-None]" time="5.017"><failure message="requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)">C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:534: in _make_request
+    response = conn.getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py:516: in getresponse
+    httplib_response = super().getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1395: in getresponse
+    response.begin()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:325: in begin
+    version, status, reason = self._read_status()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:286: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\socket.py:706: in readinto
+    return self._sock.recv_into(b)
+E   TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:644: in send
+    resp = conn.urlopen(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\retry.py:474: in increment
+    raise reraise(type(error), error, _stacktrace)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:536: in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:367: in _raise_timeout
+    raise ReadTimeoutError(
+E   urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)
+
+During handling of the above exception, another exception occurred:
+testing\backend\tests\test_php_auth_and_rbac.py:170: in test_sensitive_endpoints_require_auth
+    r = requests.get(url, timeout=5)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:73: in get
+    return request("get", url, params=params, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:690: in send
+    raise ReadTimeout(e, request=request)
+E   requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)</failure></testcase><testcase classname="backend.tests.test_php_auth_and_rbac" name="test_cross_role_authorization" time="5.009"><failure message="requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)">C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:534: in _make_request
+    response = conn.getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py:516: in getresponse
+    httplib_response = super().getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1395: in getresponse
+    response.begin()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:325: in begin
+    version, status, reason = self._read_status()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:286: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\socket.py:706: in readinto
+    return self._sock.recv_into(b)
+E   TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:644: in send
+    resp = conn.urlopen(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\retry.py:474: in increment
+    raise reraise(type(error), error, _stacktrace)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:536: in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:367: in _raise_timeout
+    raise ReadTimeoutError(
+E   urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)
+
+During handling of the above exception, another exception occurred:
+testing\backend\tests\test_php_auth_and_rbac.py:176: in test_cross_role_authorization
+    r = requests.post(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:115: in post
+    return request("post", url, data=data, json=json, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:690: in send
+    raise ReadTimeout(e, request=request)
+E   requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)</failure></testcase><testcase classname="backend.tests.test_php_workflows_and_db" name="test_menu_read_and_smart_filter" time="5.013"><failure message="requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)">C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:534: in _make_request
+    response = conn.getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py:516: in getresponse
+    httplib_response = super().getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1395: in getresponse
+    response.begin()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:325: in begin
+    version, status, reason = self._read_status()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:286: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\socket.py:706: in readinto
+    return self._sock.recv_into(b)
+E   TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:644: in send
+    resp = conn.urlopen(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\retry.py:474: in increment
+    raise reraise(type(error), error, _stacktrace)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:536: in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:367: in _raise_timeout
+    raise ReadTimeoutError(
+E   urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)
+
+During handling of the above exception, another exception occurred:
+testing\backend\tests\test_php_workflows_and_db.py:10: in test_menu_read_and_smart_filter
+    r = requests.get(f"{php_server}/get_menu.php", timeout=5)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:73: in get
+    return request("get", url, params=params, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:690: in send
+    raise ReadTimeout(e, request=request)
+E   requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)</failure></testcase><testcase classname="backend.tests.test_php_workflows_and_db" name="test_admin_menu_crud_and_db_consistency" time="5.016"><failure message="requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)">C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:534: in _make_request
+    response = conn.getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py:516: in getresponse
+    httplib_response = super().getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1395: in getresponse
+    response.begin()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:325: in begin
+    version, status, reason = self._read_status()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:286: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\socket.py:706: in readinto
+    return self._sock.recv_into(b)
+E   TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:644: in send
+    resp = conn.urlopen(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\retry.py:474: in increment
+    raise reraise(type(error), error, _stacktrace)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:536: in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:367: in _raise_timeout
+    raise ReadTimeoutError(
+E   urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)
+
+During handling of the above exception, another exception occurred:
+testing\backend\tests\test_php_workflows_and_db.py:23: in test_admin_menu_crud_and_db_consistency
+    r = requests.post(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:115: in post
+    return request("post", url, data=data, json=json, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:690: in send
+    raise ReadTimeout(e, request=request)
+E   requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)</failure></testcase><testcase classname="backend.tests.test_php_workflows_and_db" name="test_cart_checkout_place_order_and_cancellation_stock_restore" time="5.024"><failure message="requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)">C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:534: in _make_request
+    response = conn.getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py:516: in getresponse
+    httplib_response = super().getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1395: in getresponse
+    response.begin()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:325: in begin
+    version, status, reason = self._read_status()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:286: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\socket.py:706: in readinto
+    return self._sock.recv_into(b)
+E   TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:644: in send
+    resp = conn.urlopen(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\retry.py:474: in increment
+    raise reraise(type(error), error, _stacktrace)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:536: in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:367: in _raise_timeout
+    raise ReadTimeoutError(
+E   urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)
+
+During handling of the above exception, another exception occurred:
+testing\backend\tests\test_php_workflows_and_db.py:69: in test_cart_checkout_place_order_and_cancellation_stock_restore
+    r_add = requests.post(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:115: in post
+    return request("post", url, data=data, json=json, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:690: in send
+    raise ReadTimeout(e, request=request)
+E   requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)</failure></testcase><testcase classname="backend.tests.test_php_workflows_and_db" name="test_concurrent_delivery_accept_order_race_condition" time="5.031"><failure message="requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)">C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:534: in _make_request
+    response = conn.getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py:516: in getresponse
+    httplib_response = super().getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1395: in getresponse
+    response.begin()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:325: in begin
+    version, status, reason = self._read_status()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:286: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\socket.py:706: in readinto
+    return self._sock.recv_into(b)
+E   TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:644: in send
+    resp = conn.urlopen(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\retry.py:474: in increment
+    raise reraise(type(error), error, _stacktrace)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:536: in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:367: in _raise_timeout
+    raise ReadTimeoutError(
+E   urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)
+
+During handling of the above exception, another exception occurred:
+testing\backend\tests\test_php_workflows_and_db.py:148: in test_concurrent_delivery_accept_order_race_condition
+    res = [f1.result(), f2.result()]
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py:58: in run
+    result = self.fn(*self.args, **self.kwargs)
+testing\backend\tests\test_php_workflows_and_db.py:137: in accept
+    r = requests.post(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:115: in post
+    return request("post", url, data=data, json=json, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:690: in send
+    raise ReadTimeout(e, request=request)
+E   requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)</failure></testcase><testcase classname="backend.tests.test_php_workflows_and_db" name="test_sql_injection_protection_on_search_and_login" time="5.004"><failure message="requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)">C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:534: in _make_request
+    response = conn.getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py:516: in getresponse
+    httplib_response = super().getresponse()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1395: in getresponse
+    response.begin()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:325: in begin
+    version, status, reason = self._read_status()
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\http\client.py:286: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\socket.py:706: in readinto
+    return self._sock.recv_into(b)
+E   TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:644: in send
+    resp = conn.urlopen(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\retry.py:474: in increment
+    raise reraise(type(error), error, _stacktrace)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:536: in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:367: in _raise_timeout
+    raise ReadTimeoutError(
+E   urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)
+
+During handling of the above exception, another exception occurred:
+testing\backend\tests\test_php_workflows_and_db.py:154: in test_sql_injection_protection_on_search_and_login
+    r = requests.get(f"{php_server}/get_menu_smart_filter.php?search=' OR '1'='1", timeout=5)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:73: in get
+    return request("get", url, params=params, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\ashwi\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py:690: in send
+    raise ReadTimeout(e, request=request)
+E   requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8085): Read timed out. (read timeout=5)</failure></testcase><testcase classname="backend.tests.test_python_ai_and_rag" name="test_ai_health_and_root" time="19.594" /><testcase classname="backend.tests.test_python_ai_and_rag" name="test_ai_chat_valid_intents" time="0.051" /><testcase classname="backend.tests.test_python_ai_and_rag" name="test_ai_chat_domain_restriction_and_prompt_injection" time="0.012" /><testcase classname="backend.tests.test_python_ai_and_rag" name="test_ai_chat_invalid_inputs" time="0.017" /><testcase classname="backend.tests.test_python_ai_and_rag" name="test_rag_pipeline_retrieval" time="0.381"><failure message="assert 0 &gt; 0&#10; +  where 0 = len([])&#10; +    where [] = &lt;app.core.advanced_rag.AdvancedRAG object at 0x0000029D9FDA8090&gt;.documents">testing\backend\tests\test_python_ai_and_rag.py:68: in test_rag_pipeline_retrieval
+    assert len(rag.documents) &gt; 0
+E   assert 0 &gt; 0
+E    +  where 0 = len([])
+E    +    where [] = &lt;app.core.advanced_rag.AdvancedRAG object at 0x0000029D9FDA8090&gt;.documents</failure></testcase></testsuite></testsuites>

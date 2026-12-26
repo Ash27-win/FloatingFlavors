@@ -1,0 +1,10 @@
+# Block public HTTP access to local development, debug, schema-migration, and secret files
+<FilesMatch "^(debug_.*|test_.*|audit_.*|check_.*|inspect_.*|research_.*|fix_.*|alter_.*|update_db_.*|update_delivery_schema.*|update_document_.*|update_schema_.*|create_messaging_schema|add_phone_to_delivery|generate_test_token.*|token_gen_.*|cron_.*|ws_server)\.php$|^(composer\.(json|lock)|\.env|fcm-service-account\.json)$|\.(log|disabled|sql)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

@@ -1,5 +1,6 @@
 <?php
-require_once "config.php";
+require_once __DIR__ . "/middleware.php";
+requireRole(['Delivery', 'Admin']);
 header("Content-Type: application/json");
 
 $order_id = $_GET['order_id'] ?? null;

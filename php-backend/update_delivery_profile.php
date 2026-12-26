@@ -66,10 +66,13 @@ try {
             mkdir($uploadDir, 0755, true);
         }
 
-        $fileExt = strtolower(pathinfo($_FILES['profile_image']['name'], PATHINFO_EXTENSION));
-        $allowed = ['jpg', 'jpeg', 'png', 'webp'];
+        $finfo = finfo_open(FILEINFO_MIME_TYPE);
+        $mime = finfo_file($finfo, $_FILES['profile_image']['tmp_name']);
+        finfo_close($finfo);
+        $mimeMap = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
         
-        if (in_array($fileExt, $allowed)) {
+        if (isset($mimeMap[$mime]) && $_FILES['profile_image']['size'] <= 5 * 1024 * 1024) {
+            $fileExt = $mimeMap[$mime];
             // Unique Name for session: delivery_UserID_Timestamp.ext
             $fileName = "delivery_" . $user_id . "_" . time() . "." . $fileExt;
             $targetPath = $uploadDir . $fileName;

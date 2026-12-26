@@ -1,5 +1,6 @@
 <?php
-require_once "config.php";
+require_once __DIR__ . "/middleware.php";
+requireRole(['Admin']);
 
 try {
     $input = json_decode(file_get_contents('php://input'), true);

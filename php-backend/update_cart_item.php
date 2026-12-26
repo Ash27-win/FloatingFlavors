@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/middleware.php';
 require_once __DIR__ . '/menu_helpers.php';
 
 $input = menuGetRequestInput();
@@ -9,6 +9,17 @@ $action = trim((string) ($input['action'] ?? ''));
 if ($cart_item_id <= 0 || !in_array($action, ['increase', 'decrease'], true)) {
     echo json_encode(['success' => false, 'message' => 'Missing or invalid params']);
     exit;
+}
+
+if (($GLOBALS['AUTH_ROLE'] ?? '') === 'User') {
+    $ownStmt = $pdo->prepare('SELECT c.user_id FROM cart_items ci JOIN cart c ON c.id = ci.cart_id WHERE ci.id = ?');
+    $ownStmt->execute([$cart_item_id]);
+    $own = $ownStmt->fetch(PDO::FETCH_ASSOC);
+    if ($own && (int) $own['user_id'] !== (int) ($GLOBALS['AUTH_USER_ID'] ?? 0)) {
+        http_response_code(403);
+        echo json_encode(['success' => false, 'message' => 'Forbidden']);
+        exit;
+    }
 }
 
 if ($action === 'increase') {

@@ -1,9 +1,21 @@
 <?php
 header("Content-Type: application/json");
-require_once __DIR__ . "/config.php";
+require_once __DIR__ . "/middleware.php";
 
-// IMPORTANT: use $pdo (not $conn)
-$user_id = intval($_GET['user_id'] ?? 0);
+$authUserId = (int)($GLOBALS['AUTH_USER_ID'] ?? 0);
+$authRole = (string)($GLOBALS['AUTH_ROLE'] ?? '');
+$requestedId = intval($_GET['user_id'] ?? 0);
+
+if ($authRole === 'User') {
+    if ($requestedId > 0 && $requestedId !== $authUserId) {
+        http_response_code(403);
+        echo json_encode(["success" => false, "message" => "Forbidden: cannot access another user's membership"]);
+        exit;
+    }
+    $user_id = $authUserId;
+} else {
+    $user_id = $requestedId > 0 ? $requestedId : $authUserId;
+}
 
 // ---------- CURRENT PLAN ----------
 $currentStmt = $pdo->prepare("

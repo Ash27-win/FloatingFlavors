@@ -1,0 +1,2653 @@
+[
+  {
+    "endpoint": "add_menu_item.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "category",
+      "description",
+      "is_available",
+      "name",
+      "price",
+      "stock"
+    ],
+    "tables": [
+      "menu_items"
+    ],
+    "test_cases": [
+      "BE-037",
+      "BE-105",
+      "BE-151",
+      "BE-152",
+      "BE-218",
+      "BE-291"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "add_menu_item_demo.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "category",
+      "description",
+      "isAvailable",
+      "name",
+      "price"
+    ],
+    "tables": [
+      "menu_items"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "add_to_cart.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "menu_item_id",
+      "user_id"
+    ],
+    "tables": [
+      "cart",
+      "cart_items",
+      "menu_items"
+    ],
+    "test_cases": [
+      "BE-048",
+      "BE-222"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "admin_broadcast.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin",
+      "user",
+      "delivery"
+    ],
+    "params": [
+      "body",
+      "target_role",
+      "title"
+    ],
+    "tables": [
+      "users"
+    ],
+    "test_cases": [
+      "BE-104"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "admin_logout.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [],
+    "tables": [],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "api/add_food_review.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "comment",
+      "menu_item_id",
+      "order_id",
+      "rating",
+      "user_id"
+    ],
+    "tables": [
+      "food_reviews",
+      "menu_items",
+      "users"
+    ],
+    "test_cases": [
+      "BE-097",
+      "BE-159",
+      "BE-160",
+      "BE-229"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "api/delivery/chat-send.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "delivery"
+    ],
+    "params": [
+      "category",
+      "message"
+    ],
+    "tables": [],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "api/delivery/get_documents.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "delivery"
+    ],
+    "params": [],
+    "tables": [
+      "delivery_documents"
+    ],
+    "test_cases": [
+      "BE-085",
+      "BE-150"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "api/delivery/profile-update.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "delivery"
+    ],
+    "params": [
+      "email",
+      "emergency_contact",
+      "name"
+    ],
+    "tables": [
+      "Delivery",
+      "User",
+      "delivery_profiles",
+      "failed",
+      "users"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "api/delivery/profile.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "delivery"
+    ],
+    "params": [],
+    "tables": [
+      "delivery_profiles",
+      "users"
+    ],
+    "test_cases": [
+      "BE-083",
+      "BE-148"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "api/delivery/support-call.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "delivery"
+    ],
+    "params": [
+      "category"
+    ],
+    "tables": [
+      "support_logs"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "api/delivery/support-email.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "delivery"
+    ],
+    "params": [
+      "message",
+      "subject"
+    ],
+    "tables": [
+      "support_logs"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "api/delivery/upload_document.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "delivery"
+    ],
+    "params": [
+      "document_type"
+    ],
+    "tables": [
+      "delivery_documents",
+      "document_path"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "api/delivery/vehicle-update.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "delivery"
+    ],
+    "params": [
+      "insurance_expiry_date",
+      "model_name",
+      "registration_year",
+      "vehicle_number",
+      "vehicle_type"
+    ],
+    "tables": [
+      "Logic",
+      "delivery_profiles",
+      "failed"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "api/delivery/vehicle.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "delivery"
+    ],
+    "params": [],
+    "tables": [
+      "delivery_profiles"
+    ],
+    "test_cases": [
+      "BE-084",
+      "BE-149"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "api/forgot_password.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "email"
+    ],
+    "tables": [
+      "password_reset_otp",
+      "users"
+    ],
+    "test_cases": [
+      "BE-230"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "api/get_food_reviews.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "filter",
+      "limit",
+      "menu_item_id",
+      "offset"
+    ],
+    "tables": [
+      "food_reviews",
+      "menu_items",
+      "users"
+    ],
+    "test_cases": [
+      "BE-126",
+      "BE-127"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "api/reset_password.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "confirm_password",
+      "email",
+      "password"
+    ],
+    "tables": [
+      "Password",
+      "users"
+    ],
+    "test_cases": [
+      "BE-232"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "api/verify_otp.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "email",
+      "otp"
+    ],
+    "tables": [
+      "password_reset_otp"
+    ],
+    "test_cases": [
+      "BE-231"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "booking_menu_items_by_booking.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "booking_id"
+    ],
+    "tables": [
+      "booking_menu_items"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "change_admin_password.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [],
+    "tables": [
+      "admins",
+      "failed",
+      "stored"
+    ],
+    "test_cases": [
+      "BE-047",
+      "BE-113",
+      "BE-228",
+      "BE-297"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "create_event_booking.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "booking_type",
+      "company_name",
+      "contact_person",
+      "contract_duration",
+      "employee_count",
+      "event_date",
+      "event_name",
+      "event_time",
+      "event_type",
+      "notes",
+      "people_count",
+      "service_frequency",
+      "user_id"
+    ],
+    "tables": [
+      "event_bookings"
+    ],
+    "test_cases": [
+      "BE-087"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "delete_menu_item.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "id"
+    ],
+    "tables": [
+      "menu_items"
+    ],
+    "test_cases": [
+      "BE-038",
+      "BE-108",
+      "BE-154",
+      "BE-220",
+      "BE-293"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "delete_notification.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "notification_id"
+    ],
+    "tables": [
+      "notifications"
+    ],
+    "test_cases": [
+      "BE-100"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "delivery_accept_order.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "delivery_partner_id",
+      "order_id"
+    ],
+    "tables": [
+      "orders"
+    ],
+    "test_cases": [
+      "BE-042",
+      "BE-116",
+      "BE-166"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "delivery_dashboard.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "delivery"
+    ],
+    "params": [],
+    "tables": [
+      "orders",
+      "user_profiles",
+      "users"
+    ],
+    "test_cases": [
+      "BE-078"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "delivery_logout.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "delivery_partner_id"
+    ],
+    "tables": [
+      "delivery_partners"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "delivery_tracking.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "order_id",
+      "type"
+    ],
+    "tables": [
+      "orders",
+      "user_addresses"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "geocode_address.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [],
+    "tables": [],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "get_admin_analytics.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin",
+      "user"
+    ],
+    "params": [
+      "period"
+    ],
+    "tables": [
+      "menu_items",
+      "order_items",
+      "orders",
+      "users",
+      "via"
+    ],
+    "test_cases": [
+      "BE-050",
+      "BE-064",
+      "BE-114",
+      "BE-133",
+      "BE-134",
+      "BE-135"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_admin_prefs.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin"
+    ],
+    "params": [],
+    "tables": [
+      "admin_notification_prefs"
+    ],
+    "test_cases": [
+      "BE-066",
+      "BE-137"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_admin_settings.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin"
+    ],
+    "params": [],
+    "tables": [
+      "admin_notification_prefs",
+      "admins",
+      "users"
+    ],
+    "test_cases": [
+      "BE-065",
+      "BE-136"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_booking_menu_items.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "booking_id"
+    ],
+    "tables": [
+      "booking_menu_items"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "get_booking_menu_summary.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "booking_id"
+    ],
+    "tables": [
+      "booking_menu_items",
+      "event_bookings",
+      "menu_items"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "get_booking_Review.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "booking_id"
+    ],
+    "tables": [
+      "booking_menu_items",
+      "event_bookings",
+      "menu_items"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "get_cart.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "user_id"
+    ],
+    "tables": [
+      "cart",
+      "cart_items",
+      "menu_items"
+    ],
+    "test_cases": [
+      "BE-049",
+      "BE-071"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_checkout_summary.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "user_id"
+    ],
+    "tables": [
+      "cart",
+      "cart_items",
+      "menu_items"
+    ],
+    "test_cases": [
+      "BE-072",
+      "BE-144"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_delivery_documents.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "delivery"
+    ],
+    "params": [],
+    "tables": [
+      "delivery_documents"
+    ],
+    "test_cases": [
+      "BE-081",
+      "BE-146"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_delivery_profile.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "delivery"
+    ],
+    "params": [],
+    "tables": [
+      "delivery_profiles",
+      "orders",
+      "users"
+    ],
+    "test_cases": [
+      "BE-079"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_driver_earnings.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin",
+      "delivery"
+    ],
+    "params": [
+      "driver_id"
+    ],
+    "tables": [
+      "orders"
+    ],
+    "test_cases": [
+      "BE-051",
+      "BE-082"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_event_bookings.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [],
+    "tables": [
+      "event_bookings"
+    ],
+    "test_cases": [
+      "BE-069",
+      "BE-115"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_live_location.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin"
+    ],
+    "params": [
+      "order_id"
+    ],
+    "tables": [
+      "orders",
+      "restaurants"
+    ],
+    "test_cases": [
+      "BE-062"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_menu.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [],
+    "tables": [
+      "menu_items"
+    ],
+    "test_cases": [
+      "BE-121",
+      "BE-122",
+      "BE-123",
+      "BE-124",
+      "BE-125",
+      "BE-217"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_menu_demo.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [],
+    "tables": [
+      "get_menu",
+      "menu_items"
+    ],
+    "test_cases": [
+      "BE-122"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_menu_for_booking.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [],
+    "tables": [
+      "menu_items"
+    ],
+    "test_cases": [
+      "BE-123"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_menu_smart_filter.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "cuisines",
+      "dietary"
+    ],
+    "tables": [
+      "menu_filters",
+      "menu_items"
+    ],
+    "test_cases": [
+      "BE-124",
+      "BE-125",
+      "BE-217"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_notifications.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": true,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "limit",
+      "offset"
+    ],
+    "tables": [
+      "notifications"
+    ],
+    "test_cases": [
+      "BE-077"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_order_detail.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin",
+      "delivery"
+    ],
+    "params": [
+      "id",
+      "id"
+    ],
+    "tables": [
+      "order_items",
+      "orders",
+      "user_addresses",
+      "user_profiles"
+    ],
+    "test_cases": [
+      "BE-060"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_order_location.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "order_id"
+    ],
+    "tables": [
+      "orders",
+      "restaurants"
+    ],
+    "test_cases": [
+      "BE-063"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_orders.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": true,
+    "roles": [
+      "user"
+    ],
+    "params": [
+      "user_id"
+    ],
+    "tables": [
+      "order_items",
+      "orders",
+      "user_addresses",
+      "user_profiles"
+    ],
+    "test_cases": [
+      "BE-057",
+      "BE-058",
+      "BE-059",
+      "BE-129",
+      "BE-130",
+      "BE-131",
+      "BE-132"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_orders_counts.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin"
+    ],
+    "params": [],
+    "tables": [
+      "orders"
+    ],
+    "test_cases": [
+      "BE-059",
+      "BE-132"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_orders_server.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin"
+    ],
+    "params": [
+      "limit",
+      "offset",
+      "query",
+      "status"
+    ],
+    "tables": [
+      "order_items",
+      "orders",
+      "user_addresses",
+      "user_profiles"
+    ],
+    "test_cases": [
+      "BE-058",
+      "BE-131"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_route.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "end_lat",
+      "end_lng",
+      "start_lat",
+      "start_lng",
+      "paths"
+    ],
+    "tables": [],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "get_user_active_booking.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "user_id"
+    ],
+    "tables": [
+      "event_bookings"
+    ],
+    "test_cases": [
+      "BE-070",
+      "BE-145"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_user_details_admin.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin",
+      "delivery"
+    ],
+    "params": [
+      "user_id"
+    ],
+    "tables": [
+      "orders",
+      "request",
+      "user_addresses",
+      "user_profiles",
+      "users"
+    ],
+    "test_cases": [
+      "BE-068",
+      "BE-139"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_user_home.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "user"
+    ],
+    "params": [],
+    "tables": [
+      "INFORMATION_SCHEMA",
+      "menu_items",
+      "orders",
+      "users"
+    ],
+    "test_cases": [
+      "BE-076",
+      "BE-140"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_users_by_role.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin",
+      "user",
+      "delivery"
+    ],
+    "params": [
+      "role",
+      "search"
+    ],
+    "tables": [
+      "user_profiles",
+      "users",
+      "with"
+    ],
+    "test_cases": [
+      "BE-067",
+      "BE-138"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "get_vehicle_info.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "delivery"
+    ],
+    "params": [],
+    "tables": [
+      "delivery_profiles"
+    ],
+    "test_cases": [
+      "BE-080",
+      "BE-147"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "login.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "user"
+    ],
+    "params": [
+      "email",
+      "password",
+      "role"
+    ],
+    "tables": [
+      "refresh_tokens",
+      "users"
+    ],
+    "test_cases": [
+      "BE-034",
+      "BE-167",
+      "BE-213",
+      "BE-238",
+      "BE-289"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "logout.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "refresh_token"
+    ],
+    "tables": [
+      "refresh_tokens"
+    ],
+    "test_cases": [
+      "BE-029",
+      "BE-216"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "mark_arrived.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "order_id"
+    ],
+    "tables": [
+      "orders"
+    ],
+    "test_cases": [
+      "BE-096",
+      "BE-119"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "mark_booking_paid.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "booking_id",
+      "method",
+      "txn_id"
+    ],
+    "tables": [
+      "payment_transactions"
+    ],
+    "test_cases": [
+      "BE-044",
+      "BE-158",
+      "BE-298"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "mark_notification_read.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "notification_id"
+    ],
+    "tables": [
+      "notifications"
+    ],
+    "test_cases": [
+      "BE-099"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "membership.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "user_id"
+    ],
+    "tables": [
+      "membership_plans",
+      "user_memberships"
+    ],
+    "test_cases": [
+      "BE-013",
+      "BE-024",
+      "BE-054",
+      "BE-088",
+      "BE-128",
+      "BE-201"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "order_tracking_details.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin",
+      "delivery"
+    ],
+    "params": [
+      "order_id",
+      "type"
+    ],
+    "tables": [
+      "delivery_person",
+      "event_bookings",
+      "order_live_location",
+      "orders",
+      "user_addresses"
+    ],
+    "test_cases": [
+      "BE-061"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "place_order.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin"
+    ],
+    "params": [
+      "include_membership",
+      "membership_plan_id",
+      "payment_method",
+      "user_address_id",
+      "user_id"
+    ],
+    "tables": [
+      "ORDERS",
+      "ORDER_ITEMS",
+      "cart",
+      "cart_items",
+      "membership_plans",
+      "menu_items",
+      "order_items",
+      "orders",
+      "user_memberships",
+      "users"
+    ],
+    "test_cases": [
+      "BE-086",
+      "BE-165"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "refresh_token.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "user"
+    ],
+    "params": [
+      "refresh_token"
+    ],
+    "tables": [
+      "refresh_tokens",
+      "users"
+    ],
+    "test_cases": [
+      "BE-022",
+      "BE-029",
+      "BE-056",
+      "BE-215"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "register.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "admin",
+      "user"
+    ],
+    "params": [
+      "confirmPassword",
+      "email",
+      "name",
+      "password",
+      "role"
+    ],
+    "tables": [
+      "users"
+    ],
+    "test_cases": [
+      "BE-214",
+      "BE-290"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "remove_cart_item.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "cart_item_id"
+    ],
+    "tables": [
+      "cart_items"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "save_booking_menu.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "booking_id",
+      "items"
+    ],
+    "tables": [
+      "booking_menu_items",
+      "quantity"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "save_booking_menu_items.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "booking_id",
+      "items"
+    ],
+    "tables": [
+      "booking_menu_items"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "send_delivery_notification.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin",
+      "delivery"
+    ],
+    "params": [
+      "body",
+      "partner_ids",
+      "reference_id",
+      "target_type",
+      "title",
+      "type"
+    ],
+    "tables": [
+      "users"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "settings_toggle_notification.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "enabled",
+      "enabled"
+    ],
+    "tables": [
+      "users"
+    ],
+    "test_cases": [
+      "BE-101"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "settings_update_language.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "language",
+      "language"
+    ],
+    "tables": [
+      "users"
+    ],
+    "test_cases": [
+      "BE-102"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "settings_update_profile.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "alt_phone",
+      "area",
+      "city",
+      "email",
+      "house",
+      "landmark",
+      "name",
+      "phone",
+      "pincode"
+    ],
+    "tables": [
+      "user_addresses",
+      "user_profiles",
+      "users"
+    ],
+    "test_cases": [
+      "BE-103"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "subscribe_membership.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "plan_id",
+      "user_id"
+    ],
+    "tables": [
+      "membership_plans",
+      "payment_transactions",
+      "user_memberships"
+    ],
+    "test_cases": [
+      "BE-088"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "test.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [],
+    "tables": [],
+    "test_cases": [
+      "BE-001",
+      "BE-002",
+      "BE-003",
+      "BE-004",
+      "BE-005",
+      "BE-006",
+      "BE-007",
+      "BE-008",
+      "BE-009",
+      "BE-010",
+      "BE-011",
+      "BE-012",
+      "BE-013",
+      "BE-014",
+      "BE-015",
+      "BE-016",
+      "BE-017",
+      "BE-018",
+      "BE-019",
+      "BE-020",
+      "BE-021",
+      "BE-022",
+      "BE-023",
+      "BE-024",
+      "BE-025",
+      "BE-026",
+      "BE-027",
+      "BE-028",
+      "BE-029",
+      "BE-030",
+      "BE-031",
+      "BE-032",
+      "BE-033",
+      "BE-034",
+      "BE-035",
+      "BE-036",
+      "BE-037",
+      "BE-038",
+      "BE-039",
+      "BE-040",
+      "BE-041",
+      "BE-042",
+      "BE-043",
+      "BE-044",
+      "BE-045",
+      "BE-046",
+      "BE-047",
+      "BE-048",
+      "BE-049",
+      "BE-050",
+      "BE-051",
+      "BE-052",
+      "BE-053",
+      "BE-054",
+      "BE-055",
+      "BE-056",
+      "BE-057",
+      "BE-058",
+      "BE-059",
+      "BE-060",
+      "BE-061",
+      "BE-062",
+      "BE-063",
+      "BE-064",
+      "BE-065",
+      "BE-066",
+      "BE-067",
+      "BE-068",
+      "BE-069",
+      "BE-070",
+      "BE-071",
+      "BE-072",
+      "BE-073",
+      "BE-074",
+      "BE-075",
+      "BE-076",
+      "BE-077",
+      "BE-078",
+      "BE-079",
+      "BE-080",
+      "BE-081",
+      "BE-082",
+      "BE-083",
+      "BE-084",
+      "BE-085",
+      "BE-086",
+      "BE-087",
+      "BE-088",
+      "BE-089",
+      "BE-090",
+      "BE-091",
+      "BE-092",
+      "BE-093",
+      "BE-094",
+      "BE-095",
+      "BE-096",
+      "BE-097",
+      "BE-098",
+      "BE-099",
+      "BE-100",
+      "BE-101",
+      "BE-102",
+      "BE-103",
+      "BE-104",
+      "BE-105",
+      "BE-106",
+      "BE-107",
+      "BE-108",
+      "BE-109",
+      "BE-110",
+      "BE-111",
+      "BE-112",
+      "BE-113",
+      "BE-114",
+      "BE-115",
+      "BE-116",
+      "BE-117",
+      "BE-118",
+      "BE-119",
+      "BE-120",
+      "BE-121",
+      "BE-122",
+      "BE-123",
+      "BE-124",
+      "BE-125",
+      "BE-126",
+      "BE-127",
+      "BE-128",
+      "BE-129",
+      "BE-130",
+      "BE-131",
+      "BE-132",
+      "BE-133",
+      "BE-134",
+      "BE-135",
+      "BE-136",
+      "BE-137",
+      "BE-138",
+      "BE-139",
+      "BE-140",
+      "BE-141",
+      "BE-142",
+      "BE-143",
+      "BE-144",
+      "BE-145",
+      "BE-146",
+      "BE-147",
+      "BE-148",
+      "BE-149",
+      "BE-150",
+      "BE-151",
+      "BE-152",
+      "BE-153",
+      "BE-154",
+      "BE-155",
+      "BE-156",
+      "BE-157",
+      "BE-158",
+      "BE-159",
+      "BE-160",
+      "BE-161",
+      "BE-162",
+      "BE-163",
+      "BE-164",
+      "BE-165",
+      "BE-166",
+      "BE-167",
+      "BE-168",
+      "BE-169",
+      "BE-170",
+      "BE-171",
+      "BE-172",
+      "BE-173",
+      "BE-174",
+      "BE-175",
+      "BE-176",
+      "BE-177",
+      "BE-178",
+      "BE-179",
+      "BE-180",
+      "BE-181",
+      "BE-182",
+      "BE-183",
+      "BE-184",
+      "BE-185",
+      "BE-186",
+      "BE-187",
+      "BE-188",
+      "BE-189",
+      "BE-190",
+      "BE-191",
+      "BE-192",
+      "BE-193",
+      "BE-194",
+      "BE-195",
+      "BE-196",
+      "BE-197",
+      "BE-198",
+      "BE-199",
+      "BE-200",
+      "BE-201",
+      "BE-202",
+      "BE-203",
+      "BE-204",
+      "BE-205",
+      "BE-206",
+      "BE-207",
+      "BE-208",
+      "BE-209",
+      "BE-210",
+      "BE-211",
+      "BE-212",
+      "BE-213",
+      "BE-214",
+      "BE-215",
+      "BE-216",
+      "BE-217",
+      "BE-218",
+      "BE-219",
+      "BE-220",
+      "BE-221",
+      "BE-222",
+      "BE-223",
+      "BE-224",
+      "BE-225",
+      "BE-226",
+      "BE-227",
+      "BE-228",
+      "BE-229",
+      "BE-230",
+      "BE-231",
+      "BE-232",
+      "BE-233",
+      "BE-234",
+      "BE-235",
+      "BE-236",
+      "BE-237",
+      "BE-238",
+      "BE-239",
+      "BE-240",
+      "BE-241",
+      "BE-242",
+      "BE-243",
+      "BE-244",
+      "BE-245",
+      "BE-246",
+      "BE-247",
+      "BE-248",
+      "BE-249",
+      "BE-250",
+      "BE-251",
+      "BE-252",
+      "BE-253",
+      "BE-254",
+      "BE-255",
+      "BE-256",
+      "BE-257",
+      "BE-258",
+      "BE-259",
+      "BE-260",
+      "BE-261",
+      "BE-262",
+      "BE-263",
+      "BE-264",
+      "BE-265",
+      "BE-266",
+      "BE-267",
+      "BE-268",
+      "BE-269",
+      "BE-270",
+      "BE-271",
+      "BE-272",
+      "BE-273",
+      "BE-274",
+      "BE-275",
+      "BE-276",
+      "BE-277",
+      "BE-278",
+      "BE-279",
+      "BE-280",
+      "BE-281",
+      "BE-282",
+      "BE-283",
+      "BE-284",
+      "BE-285",
+      "BE-286",
+      "BE-287",
+      "BE-288",
+      "BE-289",
+      "BE-290",
+      "BE-291",
+      "BE-292",
+      "BE-293",
+      "BE-294",
+      "BE-295",
+      "BE-296",
+      "BE-297",
+      "BE-298",
+      "BE-299",
+      "BE-300"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "update_admin_avatar.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin"
+    ],
+    "params": [
+      "admin_id"
+    ],
+    "tables": [
+      "admins",
+      "users"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "update_admin_prefs.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "admin_id",
+      "ai_insights",
+      "customer_feedback",
+      "low_stock_alerts",
+      "new_order_alerts"
+    ],
+    "tables": [
+      "admin_notification_prefs"
+    ],
+    "test_cases": [
+      "BE-046",
+      "BE-111",
+      "BE-226"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "update_admin_profile.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "admin"
+    ],
+    "params": [],
+    "tables": [
+      "Users",
+      "admins",
+      "blocked",
+      "primary",
+      "users"
+    ],
+    "test_cases": [
+      "BE-045",
+      "BE-110",
+      "BE-225",
+      "BE-295"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "update_admin_settings.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "admin"
+    ],
+    "params": [],
+    "tables": [
+      "Users",
+      "admins",
+      "blocked",
+      "primary",
+      "users"
+    ],
+    "test_cases": [
+      "BE-112",
+      "BE-227",
+      "BE-296"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "update_booking_status.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "booking_id",
+      "status"
+    ],
+    "tables": [
+      "event_bookings"
+    ],
+    "test_cases": [
+      "BE-043",
+      "BE-109"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "update_cart_item.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "action",
+      "cart_item_id"
+    ],
+    "tables": [
+      "cart_items",
+      "menu_items"
+    ],
+    "test_cases": [
+      "BE-223"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "update_delivery_profile.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "delivery"
+    ],
+    "params": [
+      "email",
+      "emergency_contact",
+      "name",
+      "phone"
+    ],
+    "tables": [
+      "Delivery",
+      "User",
+      "delivery_profiles",
+      "failed",
+      "users"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "update_fcm_token.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "user"
+    ],
+    "params": [
+      "device_info",
+      "fcm_token"
+    ],
+    "tables": [
+      "fcm_tokens",
+      "timestamp"
+    ],
+    "test_cases": [
+      "BE-098"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "update_live_location.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "delivery_partner_id",
+      "lat",
+      "lng",
+      "order_id"
+    ],
+    "tables": [
+      "latitude",
+      "order_live_location",
+      "orders",
+      "output"
+    ],
+    "test_cases": [
+      "BE-094",
+      "BE-117",
+      "BE-161"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "update_menu_availability.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "id",
+      "is_available"
+    ],
+    "tables": [
+      "menu_items"
+    ],
+    "test_cases": [
+      "BE-040",
+      "BE-107",
+      "BE-155",
+      "BE-221",
+      "BE-294"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "update_menu_item.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "available",
+      "category",
+      "description",
+      "id",
+      "is_available",
+      "item_id",
+      "menu_item_id",
+      "name",
+      "price",
+      "quantity",
+      "stock",
+      "stock_count"
+    ],
+    "tables": [
+      "menu_items",
+      "succeeds"
+    ],
+    "test_cases": [
+      "BE-039",
+      "BE-106",
+      "BE-153",
+      "BE-219",
+      "BE-292"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "update_order_location.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "delivery_partner_id",
+      "lat",
+      "lng",
+      "order_id"
+    ],
+    "tables": [
+      "latitude",
+      "order_live_location",
+      "orders",
+      "successful"
+    ],
+    "test_cases": [
+      "BE-095",
+      "BE-118",
+      "BE-162"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "update_order_status.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin",
+      "user",
+      "delivery"
+    ],
+    "params": [
+      "delivery_partner_id",
+      "order_id",
+      "reject_reason",
+      "status"
+    ],
+    "tables": [
+      "fcm_tokens",
+      "menu_items",
+      "order",
+      "order_items",
+      "orders"
+    ],
+    "test_cases": [
+      "BE-041",
+      "BE-156",
+      "BE-157",
+      "BE-224"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "update_vehicle_info.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "delivery"
+    ],
+    "params": [
+      "insurance_expiry_date",
+      "model_name",
+      "registration_year",
+      "vehicle_number",
+      "vehicle_type"
+    ],
+    "tables": [
+      "delivery_profiles",
+      "failed"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "upload_delivery_document.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "delivery"
+    ],
+    "params": [
+      "document_type",
+      "type"
+    ],
+    "tables": [
+      "delivery_documents"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "upload_vehicle_image.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "delivery"
+    ],
+    "params": [],
+    "tables": [
+      "Database",
+      "delivery_profiles"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "user_address_add.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "area",
+      "city",
+      "house",
+      "label",
+      "landmark",
+      "pincode",
+      "user_id"
+    ],
+    "tables": [
+      "user_addresses"
+    ],
+    "test_cases": [
+      "BE-090"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "user_address_delete.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "address_id"
+    ],
+    "tables": [
+      "user_addresses"
+    ],
+    "test_cases": [
+      "BE-092"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "user_address_set_default.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "address_id",
+      "user_id"
+    ],
+    "tables": [
+      "user_addresses"
+    ],
+    "test_cases": [
+      "BE-093"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "user_address_update.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "address_id",
+      "area",
+      "city",
+      "house",
+      "is_default",
+      "label",
+      "landmark",
+      "pincode",
+      "user_id"
+    ],
+    "tables": [
+      "user_addresses"
+    ],
+    "test_cases": [
+      "BE-091"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "user_addresses_get.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin"
+    ],
+    "params": [
+      "user_id"
+    ],
+    "tables": [
+      "user_addresses"
+    ],
+    "test_cases": [
+      "BE-075",
+      "BE-143"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "user_delete_account.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin"
+    ],
+    "params": [
+      "user_id",
+      "user_id"
+    ],
+    "tables": [
+      "users"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "user_logout.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [],
+    "tables": [],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "user_profile_get.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin"
+    ],
+    "params": [
+      "user_id"
+    ],
+    "tables": [
+      "user_addresses",
+      "user_profiles",
+      "users"
+    ],
+    "test_cases": [
+      "BE-073",
+      "BE-141"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "user_settings_get.php",
+    "methods": [
+      "GET"
+    ],
+    "auth_required": true,
+    "roles": [
+      "admin"
+    ],
+    "params": [
+      "user_id"
+    ],
+    "tables": [
+      "user_profiles",
+      "users"
+    ],
+    "test_cases": [
+      "BE-074",
+      "BE-142"
+    ],
+    "coverage_status": "Tested (Automated)"
+  },
+  {
+    "endpoint": "verify_delivery_api.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "delivery"
+    ],
+    "params": [],
+    "tables": [
+      "delivery_profiles",
+      "test_api",
+      "users"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "verify_delivery_api_v3.php",
+    "methods": [
+      "GET/POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [],
+    "tables": [
+      "Name",
+      "Vehicle",
+      "delivery_profiles",
+      "global",
+      "not",
+      "users"
+    ],
+    "test_cases": [],
+    "coverage_status": "Inventoried / Syntax Checked"
+  },
+  {
+    "endpoint": "verify_payment.php",
+    "methods": [
+      "POST"
+    ],
+    "auth_required": false,
+    "roles": [
+      "Authenticated / Public"
+    ],
+    "params": [
+      "payment_status",
+      "reference_id"
+    ],
+    "tables": [
+      "membership_plans",
+      "payment_transactions",
+      "status",
+      "user_memberships"
+    ],
+    "test_cases": [
+      "BE-054",
+      "BE-089"
+    ],
+    "coverage_status": "Tested (Automated)"
+  }
+]

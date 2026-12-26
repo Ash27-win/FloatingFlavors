@@ -20,18 +20,17 @@ if (!$order_id) {
 }
 
 try {
-    // Fetch directly from orders table (Optimized)
+    // Fetch directly from orders + order_live_location (no nonexistent restaurants/o.updated_at columns)
     $sql = "
         SELECT 
             o.current_latitude, 
             o.current_longitude, 
-            o.updated_at,
-            o.status,
-            r.latitude as rest_lat, 
-            r.longitude as rest_lng
+            COALESCE(oll.updated_at, o.created_at) AS updated_at,
+            o.status
         FROM orders o
-        LEFT JOIN restaurants r ON o.restaurant_id = r.id
+        LEFT JOIN order_live_location oll ON oll.order_id = o.id
         WHERE o.id = :order_id
+        ORDER BY oll.updated_at DESC
         LIMIT 1
     ";
     // Non-admin users may only poll their own orders.

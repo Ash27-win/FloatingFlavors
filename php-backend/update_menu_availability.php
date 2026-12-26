@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/middleware.php';
+requireRole(['Admin']);
 require_once __DIR__ . '/menu_helpers.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

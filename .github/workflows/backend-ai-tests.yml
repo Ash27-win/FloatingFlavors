@@ -1,0 +1,41 @@
+name: Python FastAPI and RAG Backend Tests
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - 'ai-backend/**'
+      - 'testing/backend/**'
+      - '.github/workflows/backend-ai-tests.yml'
+  pull_request:
+    branches: [master, main]
+    paths:
+      - 'ai-backend/**'
+      - 'testing/backend/**'
+
+jobs:
+  ai-backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install AI backend & test dependencies
+        run: |
+          pip install -r ai-backend/requirements.txt
+          pip install pytest httpx
+
+      - name: Run FastAPI & RAG tests
+        run: |
+          pytest testing/backend/tests/test_python_ai_and_rag.py -v --junitxml=testing/reports/backend_ai_junit.xml
+
+      - name: Upload AI Test Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-ai-junit
+          path: testing/reports/backend_ai_junit.xml

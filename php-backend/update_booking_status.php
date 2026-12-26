@@ -1,6 +1,7 @@
 <?php
 //ADMIN ACCEPT / REJECT BOOKING
-require_once "config.php";
+require_once __DIR__ . "/middleware.php";
+requireRole(['Admin']);
 
 $bookingId = $_POST['booking_id'] ?? null;
 $status = $_POST['status'] ?? null;

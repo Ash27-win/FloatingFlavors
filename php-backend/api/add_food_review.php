@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../middleware.php';
 require_once __DIR__ . '/../menu_helpers.php';
 require_once __DIR__ . '/../review_helpers.php';
 
@@ -11,6 +11,9 @@ $input = menuGetRequestInput();
 
 $rawMenuItemId = isset($input['menu_item_id']) ? trim((string) $input['menu_item_id']) : '';
 $rawUserId = isset($input['user_id']) ? trim((string) $input['user_id']) : '';
+if (($GLOBALS['AUTH_ROLE'] ?? '') === 'User') {
+    $rawUserId = (string) ((int) ($GLOBALS['AUTH_USER_ID'] ?? 0));
+}
 $rawRating = isset($input['rating']) ? trim((string) $input['rating']) : '';
 $comment = array_key_exists('comment', $input) ? trim((string) $input['comment']) : null;
 $comment = ($comment === '') ? null : $comment;

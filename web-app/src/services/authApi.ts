@@ -49,10 +49,10 @@ export const authApi = {
     );
   },
 
-  resetPassword(email: string, password: string) {
+  resetPassword(email: string, password: string, confirmPassword: string = password) {
     return httpClient.postJson<SimpleResponseDto>(
       'api/reset_password.php',
-      { email, password },
+      { email, password, confirm_password: confirmPassword },
       { skipAuth: true }
     );
   },

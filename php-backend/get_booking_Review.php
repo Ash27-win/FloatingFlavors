@@ -1,5 +1,5 @@
 <?php
-require_once "config.php";
+require_once __DIR__ . "/middleware.php";
 
 $bookingId = (int)($_GET['booking_id'] ?? 0);
 
@@ -8,6 +8,18 @@ $stmt = $pdo->prepare("
 ");
 $stmt->execute([$bookingId]);
 $event = $stmt->fetch(PDO::FETCH_ASSOC);
+
+if (!$event) {
+    http_response_code(404);
+    echo json_encode(["success" => false, "message" => "Booking not found"]);
+    exit;
+}
+
+if (($GLOBALS['AUTH_ROLE'] ?? '') === 'User' && (int)$event['user_id'] !== (int)($GLOBALS['AUTH_USER_ID'] ?? 0)) {
+    http_response_code(403);
+    echo json_encode(["success" => false, "message" => "Forbidden"]);
+    exit;
+}
 
 $stmt = $pdo->prepare("
     SELECT 

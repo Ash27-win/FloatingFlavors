@@ -1,16 +1,17 @@
 <?php
 // update_live_location.php
-require_once "config.php";
+require_once __DIR__ . "/middleware.php";
+requireRole(['Delivery', 'Admin']);
 header("Content-Type: application/json");
 
 // Enable error logging
 ini_set('display_errors', 0); // Hide from output
 error_reporting(E_ALL);
 
-// Get POST data
+// Get POST data (accept both lat/lng and latitude/longitude aliases)
 $order_id = $_POST['order_id'] ?? null;
-$lat = $_POST['lat'] ?? null;
-$lng = $_POST['lng'] ?? null;
+$lat = $_POST['lat'] ?? ($_POST['latitude'] ?? null);
+$lng = $_POST['lng'] ?? ($_POST['longitude'] ?? null);
 $delivery_partner_id = $_POST['delivery_partner_id'] ?? null;
 
 // Validate

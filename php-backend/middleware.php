@@ -18,11 +18,39 @@ $token = $m[1];
 
 try {
     $decoded = JWT::decode($token, new Key(JWT_SECRET, 'HS256'));
-    // expose user id and role to downstream code
-    $GLOBALS['AUTH_USER_ID'] = $decoded->sub ?? null;
-    $GLOBALS['AUTH_ROLE'] = $decoded->role ?? null;
+    $authSub = isset($decoded->sub) ? (int) $decoded->sub : 0;
+    if ($authSub <= 0) {
+        http_response_code(401);
+        echo json_encode(['success' => false, 'message' => 'Invalid or expired token']);
+        exit;
+    }
+
+    // Verify account still exists (prevents deleted-account 30-day JWT reuse)
+    $uCheck = $pdo->prepare('SELECT id, role FROM users WHERE id = ? LIMIT 1');
+    $uCheck->execute([$authSub]);
+    $uRow = $uCheck->fetch(PDO::FETCH_ASSOC);
+    if (!$uRow) {
+        http_response_code(401);
+        echo json_encode(['success' => false, 'message' => 'Account no longer active']);
+        exit;
+    }
+
+    // expose user id and authoritative DB role to downstream code
+    $GLOBALS['AUTH_USER_ID'] = (int) $uRow['id'];
+    $GLOBALS['AUTH_ROLE'] = (string) $uRow['role'];
 } catch (Exception $e) {
     http_response_code(401);
-    echo json_encode(['success'=>false,'message'=>'Invalid token','error'=>$e->getMessage()]);
+    echo json_encode(['success'=>false,'message'=>'Invalid or expired token']);
     exit;
+}
+
+if (!function_exists('requireRole')) {
+    function requireRole(array $allowedRoles): void {
+        $role = (string) ($GLOBALS['AUTH_ROLE'] ?? '');
+        if (!in_array($role, $allowedRoles, true)) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'message' => 'Forbidden: insufficient role permissions']);
+            exit;
+        }
+    }
 }
